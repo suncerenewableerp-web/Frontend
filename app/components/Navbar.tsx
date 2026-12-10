@@ -68,11 +68,11 @@ export default function Navbar({ onOpen }: { onOpen?: () => void }) {
           <div
             className="nv-logo"
             style={{
-              width: 54,
-              height: 54,
-              background: "var(--brand-soft)",
-              border: "1.5px solid rgba(20,27,52,0.15)",
-              borderRadius: 10,
+              width: 62,
+              height: 62,
+              background: "transparent",
+              border: "none",
+              borderRadius: 0,
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -82,7 +82,7 @@ export default function Navbar({ onOpen }: { onOpen?: () => void }) {
             <img
               src="/logo.jpg"
               alt="Sunce"
-              style={{ width: 48, height: 48, objectFit: "contain" }}
+              style={{ width: 62, height: 62, objectFit: "contain", display: "block" }}
               onError={(e) => {
                 const t = e.currentTarget;
                 t.style.display = "none";
