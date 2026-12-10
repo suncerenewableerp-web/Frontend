@@ -8,33 +8,28 @@ import { SERVICES, serviceUrl } from "../lib/seo-pages/services";
 export default function SeoLinks() {
   const groups = [
     {
-      title: "Our Services",
+      title: "Solar Inverter Services",
       links: [
-        { label: "Solar Inverter Repair", href: "/services/solar-inverter" },
-        { label: "Design, EPC & PMC", href: "/services/design-epc-pmc" },
-        { label: "IoT & SCADA Monitoring", href: "/services/iot-scada" },
-        { label: "SNet Monitoring Products", href: "/products" },
-        ...SERVICES.filter((s) =>
-          ["solar-inverter-maintenance-amc", "solar-inverter-pcb-repair", "solar-plant-operation-maintenance", "scada-solar-monitoring"].includes(s.slug)
-        ).map((s) => ({ label: s.name, href: serviceUrl(s.slug) })),
+        { label: "Solar Inverter Repair", href: "/solar-inverter-repair" },
+        ...SERVICES.slice(0, 7).map((s) => ({ label: s.name, href: serviceUrl(s.slug) })),
       ],
     },
     {
       title: "Areas We Serve",
-      links: LOCATIONS.map((l) => ({ label: l.name.replace(/^Solar Inverter Repair\s+/, ""), href: locationUrl(l.slug) })),
+      links: LOCATIONS.map((l) => ({ label: l.name, href: locationUrl(l.slug) })),
     },
     {
-      title: "Inverter Brands We Service",
-      links: BRANDS.slice(0, 9).map((b) => ({ label: b.name.replace(/\s+Inverter Repair$/, ""), href: brandUrl(b.slug) })),
+      title: "Brands We Repair",
+      links: BRANDS.slice(0, 9).map((b) => ({ label: b.name, href: brandUrl(b.slug) })),
     },
     {
-      title: "Solar Guides",
+      title: "Solar Inverter Guides",
       links: BLOG_POSTS.slice(0, 7).map((p) => ({ label: p.h1, href: blogUrl(p.slug) })),
     },
   ];
 
   return (
-    <nav className="sl-section" aria-label="Sunce Renewables services directory">
+    <nav className="sl-section" aria-label="Solar inverter services directory">
       <div className="sl-wrap">
         {groups.map((g) => (
           <div key={g.title}>

@@ -11,7 +11,7 @@ function isValidEmail(email: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 }
 
-export default function PreFooterQuoteCTA() {
+export default function PreFooterQuoteCTA({ inverter = false }: { inverter?: boolean }) {
   const pathname = usePathname() || "";
   const [email, setEmail] = useState("");
   const [touched, setTouched] = useState(false);
@@ -27,7 +27,7 @@ export default function PreFooterQuoteCTA() {
     const cleanEmail = email.trim();
     const text =
       `Hello Sunce Renewables,\n\n` +
-      `I’d like to get a free quote for solar inverter services.\n\n` +
+      `I’d like to get a free quote for ${inverter ? "solar inverter repair" : "your solar services"}.\n\n` +
       `Email: ${cleanEmail}\n` +
       (pathname ? `Page: ${pathname}\n` : "") +
       `\nPlease contact me with the next steps.`;
@@ -61,7 +61,9 @@ export default function PreFooterQuoteCTA() {
               maxWidth: 560,
               }}
           >
-            Planning a solar plant, need an inverter repaired, or want real-time plant monitoring? Talk to our team for design, EPC &amp; PMC, inverter repair and IoT &amp; SCADA support.
+            {inverter
+              ? "Don't let a faulty solar inverter disrupt your savings. Contact us for fast, reliable repair services for solar inverters."
+              : "Planning a solar plant, need an inverter repaired, or want real-time plant monitoring? Talk to our team for design, EPC & PMC, inverter repair and IoT & SCADA support."}
           </div>
         </div>
 

@@ -68,8 +68,8 @@ export default function Navbar({ onOpen }: { onOpen?: () => void }) {
           <div
             className="nv-logo"
             style={{
-              width: 40,
-              height: 40,
+              width: 54,
+              height: 54,
               background: "var(--brand-soft)",
               border: "1.5px solid rgba(20,27,52,0.15)",
               borderRadius: 10,
@@ -82,7 +82,7 @@ export default function Navbar({ onOpen }: { onOpen?: () => void }) {
             <img
               src="/logo.jpg"
               alt="Sunce"
-              style={{ width: 32, height: 32, objectFit: "contain" }}
+              style={{ width: 48, height: 48, objectFit: "contain" }}
               onError={(e) => {
                 const t = e.currentTarget;
                 t.style.display = "none";
@@ -108,12 +108,12 @@ export default function Navbar({ onOpen }: { onOpen?: () => void }) {
               style={{
                 fontSize: "0.625rem",
                 color: "var(--ink-3)",
-                letterSpacing: "0.12em",
-                textTransform: "uppercase",
+                letterSpacing: "0.02em",
+                whiteSpace: "nowrap",
                 fontWeight: 400,
               }}
             >
-              Solar Energy Solutions
+              Imagination – Innovation – Integration – Implementation
             </div>
           </div>
         </Link>
