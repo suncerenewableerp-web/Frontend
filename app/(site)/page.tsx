@@ -4,14 +4,19 @@ import JsonLd from "../components/JsonLd";
 import SeoContent from "../components/SeoContent";
 import { SITE_URL } from "../lib/site";
 
-const TITLE = "Solar Inverter Repair Services in Noida & India | Sunce Renewables";
+const TITLE = "Solar Inverter Repair, EPC & PMC, SCADA | Sunce Renewables";
 const DESCRIPTION =
-  "Sunce Renewables — trusted solar inverter repair company in Noida. On-grid, off-grid & hybrid inverter repair, PCB repair, maintenance, AMC & solar O&M across Delhi NCR & India.";
+  "Sunce Renewables: solar inverter repair, AMC & O&M; solar, substation & transmission line design, EPC & PMC; and IoT & SCADA monitoring across India.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: [
+    "solar design engineering",
+    "solar EPC company",
+    "solar project management consultancy",
+    "solar SCADA monitoring",
+    "solar IoT monitoring",
     "solar inverter repair",
     "solar inverter repair services",
     "solar inverter repair company",
@@ -42,7 +47,7 @@ export const metadata: Metadata = {
         url: "/hero.webp",
         width: 1200,
         height: 630,
-        alt: "Sunce Renewables solar inverter repair team",
+        alt: "Sunce Renewables solar services team",
       },
     ],
   },

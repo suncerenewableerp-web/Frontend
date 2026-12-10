@@ -3,28 +3,21 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { LuArrowRight, LuChevronDown, LuLayoutGrid, LuMenu, LuX } from "react-icons/lu";
 
-const ERP_ICON = (
-  <svg
-    width="13"
-    height="13"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2.2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <rect x="3" y="3" width="7" height="7" />
-    <rect x="14" y="3" width="7" height="7" />
-    <rect x="3" y="14" width="7" height="7" />
-    <rect x="14" y="14" width="7" height="7" />
-  </svg>
-);
+const ERP_ICON = <LuLayoutGrid size={15} aria-hidden />;
 
 
 export default function Navbar({ onOpen }: { onOpen?: () => void }) {
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
+
+  // Close the mobile menu whenever the route changes.
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 50);
@@ -41,14 +34,9 @@ export default function Navbar({ onOpen }: { onOpen?: () => void }) {
   ];
 
   const services = [
-    { name: "Solar Inverter Repair", href: "/solar-inverter-repair" },
-    { name: "Inverter Repair in Noida", href: "/solar-inverter-repair/noida" },
-    { name: "Maintenance & AMC", href: "/services/solar-inverter-maintenance-amc" },
-    { name: "PCB Repair", href: "/services/solar-inverter-pcb-repair" },
-    { name: "Solar Plant O&M", href: "/services/solar-plant-operation-maintenance" },
-    { name: "All Services", href: "/services" },
-    { name: "Brands We Repair", href: "/brands" },
-    { name: "Blog & Guides", href: "/blog" },
+    { name: "Solar Inverter", href: "/services/solar-inverter" },
+    { name: "Design, EPC & PMC", href: "/services/design-epc-pmc" },
+    { name: "IoT & SCADA", href: "/services/iot-scada" },
   ];
 
   return (
@@ -65,13 +53,13 @@ export default function Navbar({ onOpen }: { onOpen?: () => void }) {
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          padding: "0 5vw",
+          padding: "0 var(--gutter)",
           background: scrolled
-            ? "rgba(240,235,224,0.94)"
-            : "rgba(240,235,224,0.8)",
+            ? "rgba(246,248,253,0.94)"
+            : "rgba(246,248,253,0.8)",
           backdropFilter: "blur(18px)",
           borderBottom: `1px solid ${
-            scrolled ? "rgba(44,26,14,0.12)" : "transparent"
+            scrolled ? "rgba(20,27,52,0.12)" : "transparent"
           }`,
           transition: "border-color 0.4s,background 0.4s",
         }}
@@ -82,8 +70,8 @@ export default function Navbar({ onOpen }: { onOpen?: () => void }) {
             style={{
               width: 40,
               height: 40,
-              background: "#f0ebe0",
-              border: "1.5px solid rgba(44,26,14,0.15)",
+              background: "var(--brand-soft)",
+              border: "1.5px solid rgba(20,27,52,0.15)",
               borderRadius: 10,
               display: "flex",
               alignItems: "center",
@@ -99,7 +87,7 @@ export default function Navbar({ onOpen }: { onOpen?: () => void }) {
                 const t = e.currentTarget;
                 t.style.display = "none";
                 if (t.parentElement)
-                  t.parentElement.innerHTML = `<span style="font-size:0.82rem;font-weight:800;letter-spacing:.06em">SR</span>`;
+                  t.parentElement.innerHTML = `<span style="font-size: 0.8125rem;font-weight: 400;letter-spacing:.06em">SR</span>`;
               }}
             />
           </div>
@@ -107,11 +95,10 @@ export default function Navbar({ onOpen }: { onOpen?: () => void }) {
             <div
               className="nv-brand-name"
               style={{
-                fontFamily: "'Cormorant Garamond', serif",
-                fontSize: "1.1rem",
-                fontWeight: 700,
-                color: "var(--brown)",
-                lineHeight: 1.15,
+                fontSize: "0.875rem",
+                fontWeight: 400,
+                color: "var(--ink)",
+                lineHeight: 1.2,
               }}
             >
               Sunce Renewables
@@ -119,11 +106,11 @@ export default function Navbar({ onOpen }: { onOpen?: () => void }) {
             <div
               className="nv-brand-sub"
               style={{
-                fontSize: "0.58rem",
-                color: "var(--brown-light)",
-                letterSpacing: "0.16em",
+                fontSize: "0.625rem",
+                color: "var(--ink-3)",
+                letterSpacing: "0.12em",
                 textTransform: "uppercase",
-                fontWeight: 600,
+                fontWeight: 400,
               }}
             >
               Solar Energy Solutions
@@ -132,11 +119,11 @@ export default function Navbar({ onOpen }: { onOpen?: () => void }) {
         </Link>
 
         <div className="nv-r" style={{ display: "flex", gap: 10, alignItems: "center" }}>
-          <Link href="/" style={{ fontSize: "0.83rem", color: "var(--brown-mid)", fontWeight: 600, textDecoration: "none", padding: "9px 16px", borderRadius: 8 }}>Home</Link>
+          <Link href="/" style={{ fontSize: "0.75rem", color: "var(--ink)", fontWeight: 400, textDecoration: "none", padding: "9px 16px", borderRadius: 8 }}>Home</Link>
           <div className="nv-dropdown">
             <button className="nv-dropdown-trigger">
               Products
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+              <LuChevronDown size={14} aria-hidden />
             </button>
             <div className="nv-dropdown-menu">
               {products.map((p, i) => (
@@ -150,7 +137,7 @@ export default function Navbar({ onOpen }: { onOpen?: () => void }) {
           <div className="nv-dropdown">
             <button className="nv-dropdown-trigger">
               Services
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+              <LuChevronDown size={14} aria-hidden />
             </button>
             <div className="nv-dropdown-menu">
               {services.map((s) => (
@@ -161,7 +148,7 @@ export default function Navbar({ onOpen }: { onOpen?: () => void }) {
           <div className="nv-dropdown">
             <button className="nv-dropdown-trigger">
               Company
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+              <LuChevronDown size={14} aria-hidden />
             </button>
             <div className="nv-dropdown-menu">
               <Link href="/about">About</Link>
@@ -169,30 +156,73 @@ export default function Navbar({ onOpen }: { onOpen?: () => void }) {
               <Link href="/career">Career</Link>
             </div>
           </div>
-          <Link href="/contact" style={{ fontSize: "0.83rem", color: "var(--brown-mid)", fontWeight: 600, textDecoration: "none", padding: "9px 16px", borderRadius: 8 }}>Contact</Link>
+          <Link href="/contact" style={{ fontSize: "0.75rem", color: "var(--ink)", fontWeight: 400, textDecoration: "none", padding: "9px 16px", borderRadius: 8 }}>Contact</Link>
           <Link
             href="/login"
             className="nv-erp btn-choco"
             style={{
-              fontSize: "0.83rem",
-              fontWeight: 700,
+              fontSize: "0.75rem",
+              fontWeight: 400,
               padding: "9px 18px",
               borderRadius: 8,
             }}
           >
-            {ERP_ICON} Solar Inverter Services
+            {ERP_ICON} Service Portal
           </Link>
           {onOpen && (
             <button
               onClick={onOpen}
               className="btn-dark nv-qt"
-              style={{ padding: "10px 22px", fontSize: "0.83rem" }}
+              style={{ padding: "10px 22px", fontSize: "0.75rem" }}
             >
-              Get a Quote →
+              Get a Quote <LuArrowRight size={15} style={{ verticalAlign: "-3px" }} aria-hidden />
             </button>
           )}
         </div>
+
+        <div className="nv-actions">
+          {onOpen && (
+            <button onClick={onOpen} className="btn-dark nv-qt-m" style={{ padding: "8px 14px", fontSize: "0.75rem" }}>
+              Get a Quote
+            </button>
+          )}
+          <button
+            type="button"
+            className="nv-burger"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="nv-mobile-menu"
+            onClick={() => setMenuOpen((o) => !o)}
+          >
+            {menuOpen ? <LuX size={20} aria-hidden /> : <LuMenu size={20} aria-hidden />}
+          </button>
+        </div>
       </nav>
+
+      <div id="nv-mobile-menu" className={`nv-mobile${menuOpen ? " open" : ""}`}>
+        <Link href="/" onClick={() => setMenuOpen(false)}>Home</Link>
+        <div className="nv-mobile-group">Services</div>
+        {services.map((sv) => (
+          <Link key={sv.href} href={sv.href} className="sub" onClick={() => setMenuOpen(false)}>{sv.name}</Link>
+        ))}
+        <div className="nv-mobile-group">Products</div>
+        {products.map((p) => (
+          <Link key={p.href} href={p.href} className="sub" onClick={() => setMenuOpen(false)}>{p.name}</Link>
+        ))}
+        <div className="nv-mobile-group">Company</div>
+        <Link href="/about" className="sub" onClick={() => setMenuOpen(false)}>About</Link>
+        <Link href="/management" className="sub" onClick={() => setMenuOpen(false)}>Management</Link>
+        <Link href="/career" className="sub" onClick={() => setMenuOpen(false)}>Career</Link>
+        <Link href="/contact" onClick={() => setMenuOpen(false)}>Contact</Link>
+        <div className="nv-mobile-btns">
+          <Link href="/login" className="btn-choco" onClick={() => setMenuOpen(false)}>{ERP_ICON} Service Portal</Link>
+          {onOpen && (
+            <button type="button" className="btn-dark" onClick={() => { setMenuOpen(false); onOpen(); }}>
+              Get a Quote <LuArrowRight size={15} aria-hidden />
+            </button>
+          )}
+        </div>
+      </div>
     </>
   );
 }

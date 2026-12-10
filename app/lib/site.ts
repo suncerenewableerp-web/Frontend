@@ -48,7 +48,28 @@ export const ORG_JSON_LD = {
       foundingDate: "2017",
       email: EMAIL,
       description:
-        "Sunce Renewables is a Noida based solar inverter repair company offering solar inverter repair, PCB repair, maintenance, AMC, SCADA monitoring and solar plant O&M services across Delhi NCR and India.",
+        "Sunce Renewables is an ISO 9001 certified, Noida based solar energy company with three service lines: solar inverter repair, AMC and O&M; solar, substation and transmission line design with EPC, PMC and Lender's Independent Engineering; and IoT & SCADA plant monitoring across India.",
+      knowsAbout: [
+        "Solar inverter repair",
+        "Solar plant operation and maintenance",
+        "Solar plant design engineering",
+        "Substation design",
+        "Transmission line design",
+        "Solar EPC",
+        "Project management consultancy",
+        "Lender's Independent Engineering",
+        "SCADA monitoring",
+        "IoT solar monitoring",
+      ],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Sunce Renewables Services",
+        itemListElement: [
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Solar Inverter Services", url: `${SITE_URL}/services/solar-inverter` } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Design, EPC & PMC", url: `${SITE_URL}/services/design-epc-pmc` } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "IoT & SCADA Monitoring", url: `${SITE_URL}/services/iot-scada` } },
+        ],
+      },
       address: ADDRESS,
       contactPoint: [
         {
@@ -74,7 +95,7 @@ export const ORG_JSON_LD = {
       url: SITE_URL,
       name: SITE_NAME,
       description:
-        "Solar inverter repair, maintenance, AMC, SCADA monitoring, O&M services and solar monitoring products in Noida, Delhi NCR and India.",
+        "Solar inverter services, solar & substation design, EPC & PMC, IoT & SCADA monitoring and SNet monitoring products in Noida and across India.",
       publisher: { "@id": `${SITE_URL}/#organization` },
       inLanguage: "en-IN",
     },

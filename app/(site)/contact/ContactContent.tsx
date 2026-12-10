@@ -37,42 +37,42 @@ export default function ContactPage() {
 
       {/* Hero */}
       <section style={{
-        minHeight: "40vh", background: "#1a1c23",
+        minHeight: "40vh", background: "var(--brand-deep)",
         display: "flex", alignItems: "center", justifyContent: "center",
-        padding: "120px 6vw 60px", textAlign: "center", position: "relative", overflow: "hidden",
+        padding: "104px var(--gutter) 40px", textAlign: "center", position: "relative", overflow: "hidden",
       }}>
         <div style={{ zIndex: 2 }}>
-          <h1 style={{ fontFamily: "'Outfit', sans-serif", fontSize: "clamp(2.5rem, 5vw, 4.5rem)", fontWeight: 800, color: "#fff", lineHeight: 1.1, margin: "0 0 10px" }}>
+          <h1 style={{ fontSize: "clamp(1.5rem, 2.2vw, 1.75rem)", fontWeight: 400, color: "#fff", lineHeight: 1.15, margin: "0 0 10px" }}>
             Contact
           </h1>
-          <div style={{ fontSize: "0.85rem", color: "rgba(255,255,255,0.6)", fontWeight: 500 }}>
+          <div style={{ fontSize: "0.8125rem", color: "rgba(255,255,255,0.6)", fontWeight: 400 }}>
             <a href="/" style={{ color: "inherit", textDecoration: "none" }}>Home</a> / Contact
           </div>
         </div>
       </section>
 
       {/* Content */}
-      <section style={{ padding: "96px 6vw", background: "#fff" }}>
-        <div style={{ maxWidth: 1100, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 80 }}>
+      <section style={{ padding: "56px var(--gutter)", background: "#fff" }}>
+        <div style={{ maxWidth: 1440, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 80 }}>
           
           {/* Left Column */}
           <div className="rv">
-            <h2 style={{ fontSize: "1.6rem", fontWeight: 700, color: "var(--navy)", marginBottom: 24 }}>Office Address</h2>
+            <h2 style={{ fontSize: "clamp(1.25rem, 1.7vw, 1.375rem)", fontWeight: 400, color: "var(--ink)", marginBottom: 24 }}>Office Address</h2>
             <div style={{ width: 60, height: 2, background: "#ccc", marginBottom: 24 }} />
             
-            <p style={{ fontSize: "0.95rem", color: "#666", lineHeight: 1.7, marginBottom: 24 }}>
+            <p style={{ fontSize: "0.875rem", color: "var(--ink-3)", lineHeight: 1.7, marginBottom: 24 }}>
               B-203, Sector 63A, Noida (U.P.) 201307
             </p>
 
             <div style={{ marginBottom: 24 }}>
-              <div style={{ fontSize: "0.95rem", fontWeight: 700, color: "#444", marginBottom: 8 }}>Phone:</div>
-              <div style={{ fontSize: "0.95rem", color: "#666" }}>+91-9540263987, +91-9354299513</div>
+              <div style={{ fontSize: "0.875rem", fontWeight: 400, color: "var(--ink-2)", marginBottom: 8 }}>Phone:</div>
+              <div style={{ fontSize: "0.875rem", color: "var(--ink-3)" }}>+91-9540263987, +91-9354299513</div>
             </div>
 
             <div style={{ marginBottom: 32 }}>
-              <div style={{ fontSize: "0.95rem", fontWeight: 700, color: "#444", marginBottom: 8 }}>Email:</div>
-              <div style={{ fontSize: "0.95rem", color: "#666" }}>info@suncerenewable.com,</div>
-              <div style={{ fontSize: "0.95rem", color: "#666" }}>ajeet.mishra@suncerenewable.com</div>
+              <div style={{ fontSize: "0.875rem", fontWeight: 400, color: "var(--ink-2)", marginBottom: 8 }}>Email:</div>
+              <div style={{ fontSize: "0.875rem", color: "var(--ink-3)" }}>info@suncerenewable.com,</div>
+              <div style={{ fontSize: "0.875rem", color: "var(--ink-3)" }}>ajeet.mishra@suncerenewable.com</div>
             </div>
 
             <div style={{ borderRadius: 12, overflow: "hidden", border: "1px solid #eee", height: 300 }}>
@@ -85,7 +85,7 @@ export default function ContactPage() {
 
           {/* Right Column */}
           <div className="rv">
-            <h2 style={{ fontSize: "1.8rem", fontWeight: 700, color: "var(--navy)", marginBottom: 32 }}>Get A Free Quote</h2>
+            <h2 style={{ fontSize: "clamp(1.25rem, 1.7vw, 1.375rem)", fontWeight: 400, color: "var(--ink)", marginBottom: 32 }}>Get A Free Quote</h2>
             
             <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>

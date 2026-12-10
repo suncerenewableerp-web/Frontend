@@ -276,7 +276,7 @@ export default function UserManagement({
                               borderRadius: 999,
                               border: "1px solid rgba(13,148,136,0.18)",
                               background: "rgba(255,255,255,0.9)",
-                              color: "var(--brown)",
+                              color: "#0b3d39",
                               cursor: updatingRoleForId === u.id ? "not-allowed" : "pointer",
                             }}
                             title="Change role"

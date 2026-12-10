@@ -32,27 +32,27 @@ export default function ProductPage() {
 
       {/* Hero */}
       <section style={{
-        minHeight: "40vh", background: "#1a1c23",
+        minHeight: "40vh", background: "var(--brand-deep)",
         display: "flex", alignItems: "center", justifyContent: "center",
-        padding: "120px 6vw 60px", textAlign: "center", position: "relative", overflow: "hidden",
+        padding: "104px var(--gutter) 40px", textAlign: "center", position: "relative", overflow: "hidden",
       }}>
         <div style={{ zIndex: 2 }}>
-          <h1 style={{ fontFamily: "'Outfit', sans-serif", fontSize: "clamp(2rem, 5vw, 3.5rem)", fontWeight: 800, color: "#fff", lineHeight: 1.1, margin: "0 0 10px" }}>
+          <h1 style={{ fontSize: "clamp(1.5rem, 2.2vw, 1.75rem)", fontWeight: 400, color: "#fff", lineHeight: 1.15, margin: "0 0 10px" }}>
             SNet RS485 to Ethernet Convertor
           </h1>
-          <div style={{ fontSize: "0.85rem", color: "rgba(255,255,255,0.6)", fontWeight: 500 }}>
+          <div style={{ fontSize: "0.8125rem", color: "rgba(255,255,255,0.6)", fontWeight: 400 }}>
             <a href="/" style={{ color: "inherit", textDecoration: "none" }}>Home</a> / SNet RS485 to Ethernet Convertor
           </div>
         </div>
       </section>
 
       {/* Content */}
-      <section style={{ padding: "96px 6vw", background: "#fff" }}>
-        <div style={{ maxWidth: 1100, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(350px, 1fr))", gap: 60, alignItems: "center" }}>
+      <section style={{ padding: "56px var(--gutter)", background: "#fff" }}>
+        <div style={{ maxWidth: 1440, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(350px, 1fr))", gap: 60, alignItems: "center" }}>
           
           <div className="rv">
-            <h2 style={{ fontSize: "1.8rem", fontWeight: 700, color: "var(--navy)", marginBottom: 12 }}>SNet RS485 to Ethernet Convertor</h2>
-            <div style={{ fontSize: "1rem", fontWeight: 600, color: "#444", marginBottom: 20 }}>High Performance Industrial Protocol Conversion</div>
+            <h2 style={{ fontSize: "clamp(1.25rem, 1.7vw, 1.375rem)", fontWeight: 400, color: "var(--ink)", marginBottom: 12 }}>SNet RS485 to Ethernet Convertor</h2>
+            <div style={{ fontSize: "0.875rem", fontWeight: 400, color: "var(--ink-2)", marginBottom: 20 }}>High Performance Industrial Protocol Conversion</div>
             
             <div style={{ marginBottom: 32 }}>
               <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: 12 }}>
@@ -66,8 +66,8 @@ export default function ProductPage() {
                   "RS232/RS485 configurable Baud rate (1200-230400)",
                   "Highly Reliable and Low cost"
                 ].map((f, i) => (
-                  <li key={i} style={{ display: "flex", gap: 12, fontSize: "0.92rem", color: "#555", alignItems: "flex-start" }}>
-                    <div style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--gold)", marginTop: 7, flexShrink: 0 }} />
+                  <li key={i} style={{ display: "flex", gap: 12, fontSize: "0.875rem", color: "var(--ink-2)", alignItems: "flex-start" }}>
+                    <div style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--brand)", marginTop: 7, flexShrink: 0 }} />
                     {f}
                   </li>
                 ))}

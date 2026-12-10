@@ -1,7 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Script from "next/script";
+import { Inter } from "next/font/google";
 import { SITE_URL } from "./lib/site";
+
+// Self-hosted Inter (no request to Google at runtime) for the whole website.
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
+});
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -15,11 +23,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Sunce Renewables | Solar Inverter Repair & Services in India",
+    default: "Sunce Renewables | Solar Inverter, Design, EPC & PMC, SCADA",
     template: "%s | Sunce Renewables",
   },
   description:
-    "Sunce Renewables provides solar inverter repair, solar inverter maintenance, AMC, SCADA monitoring, O&M, PCB repair, and project management services across India.",
+    "Sunce Renewables: solar inverter repair, AMC & O&M; solar, substation & transmission line design with EPC & PMC; and IoT & SCADA plant monitoring across India.",
   keywords: [
     "solar inverter repair",
     "solar inverter services India",
@@ -31,6 +39,11 @@ export const metadata: Metadata = {
     "solar O&M services",
     "solar inverter repair Noida",
     "renewable energy services India",
+    "solar EPC company",
+    "solar PMC services",
+    "solar design engineering",
+    "substation design",
+    "solar IoT monitoring",
   ],
   applicationName: "Sunce Renewables",
   authors: [{ name: "Sunce Renewables Pvt. Ltd." }],
@@ -41,23 +54,23 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: "/",
     siteName: "Sunce Renewables",
-    title: "Sunce Renewables | Solar Inverter Repair & Services in India",
+    title: "Sunce Renewables | Solar Inverter, Design, EPC & PMC, SCADA",
     description:
-      "Expert solar inverter repair, maintenance, AMC, SCADA monitoring, O&M, and solar project services from Noida to pan India.",
+      "Solar inverter services, design, EPC & PMC, and IoT & SCADA monitoring from one expert team in Noida, serving all of India.",
     images: [
       {
         url: "/hero.webp",
         width: 1200,
         height: 630,
-        alt: "Sunce Renewables solar inverter service team",
+        alt: "Sunce Renewables solar services team",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sunce Renewables | Solar Inverter Repair & Services in India",
+    title: "Sunce Renewables | Solar Inverter, Design, EPC & PMC, SCADA",
     description:
-      "Solar inverter repair, AMC, O&M, SCADA monitoring, PCB repair, and clean energy service support across India.",
+      "Solar inverter services, design, EPC & PMC, and IoT & SCADA monitoring across India.",
     images: ["/hero.webp"],
   },
   robots: {
@@ -89,7 +102,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
+    <html lang="en" className={`h-full antialiased ${inter.variable}`} suppressHydrationWarning>
       <head>
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -112,7 +125,6 @@ export default function RootLayout({
   `}
 </Script>
 
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
       </head>
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
         {children}

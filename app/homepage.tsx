@@ -5,31 +5,32 @@ import { useModal } from "./components/ModalContext";
 import Link from "next/link";
 import type { IconType } from "react-icons";
 import {
+  LuArrowRight,
   LuChartBar,
   LuChartColumn,
   LuGlobe,
+  LuLayoutGrid,
   LuMapPin,
   LuPhone,
   LuStar,
   LuSunMedium,
   LuTicket,
-  LuTruck,
   LuWrench,
 } from "react-icons/lu";
 
 
 const GLOBAL_CSS = `
-  .gi { font-style: normal; color: #0f766e; }
-  .slabel { display: block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase; color: #0f766e; margin-bottom: 12px; }
+  .gi { font-style: normal; color: inherit; }
+  .slabel { display: block; font-size: 0.75rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 12px; }
   .sc { background: #fff; border: 1px solid var(--border-site); border-radius: 14px; overflow: hidden; transition: transform 0.4s cubic-bezier(.22,1,.36,1), box-shadow 0.4s; }
-  .sc:hover { transform: translateY(-8px); box-shadow: 0 20px 45px rgba(44,26,14,0.1); }
+  .sc:hover { transform: translateY(-8px); box-shadow: 0 20px 45px rgba(20,27,52,0.1); }
   .sc-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(.22,1,.36,1); }
   .sc:hover .sc-img { transform: scale(1.06); }
   .mi { border-radius: 14px; overflow: hidden; border: 1px solid var(--border-site); background: var(--cream-dark); }
   .mi img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s cubic-bezier(.22,1,.36,1); }
   .mi:hover img { transform: scale(1.05); }
   .wc { background: #fff; border: 1px solid var(--border-site); border-radius: 14px; padding: 32px 28px; transition: all 0.3s; }
-  .wc:hover { border-color: var(--gold-warm); transform: translateY(-4px); box-shadow: 0 12px 30px rgba(44,26,14,0.06); }
+  .wc:hover { border-color: var(--gold-warm); transform: translateY(-4px); box-shadow: 0 12px 30px rgba(20,27,52,0.06); }
 
   @media (max-width:900px) {
     .dn-m { display:none!important; }
@@ -45,23 +46,7 @@ const GLOBAL_CSS = `
   }
 `;
 
-const SERVICES_ICON = (
-  <svg
-    width="13"
-    height="13"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2.2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <rect x="3" y="3" width="7" height="7" />
-    <rect x="14" y="3" width="7" height="7" />
-    <rect x="3" y="14" width="7" height="7" />
-    <rect x="14" y="14" width="7" height="7" />
-  </svg>
-);
+const SERVICES_ICON = <LuLayoutGrid size={16} aria-hidden />;
 
 function useReveal() {
   useEffect(() => {
@@ -122,9 +107,9 @@ function Hero() {
   });
 
   const stats: Array<{ Icon: IconType; val: string; label: string }> = [
-    { Icon: LuTicket, val: "500+", label: "Plants Serviced" },
-    { Icon: LuStar, val: "5.0", label: "Google Rating" },
-    { Icon: LuWrench, val: "7+", label: "Years of Service" },
+    { Icon: LuChartColumn, val: "3150 MW+", label: "Projects Delivered" },
+    { Icon: LuWrench, val: "500+", label: "Plants Serviced" },
+    { Icon: LuStar, val: "ISO 9001", label: "Certified" },
     { Icon: LuGlobe, val: "Pan India", label: "Coverage" },
   ];
 
@@ -132,11 +117,11 @@ function Hero() {
     <section
       className="home-hero"
       style={{
-        minHeight: "100vh",
+        minHeight: "50vh",
         backgroundColor: "#000",
         display: "flex",
         alignItems: "center",
-        padding: "90px 6vw 60px",
+        padding: "100px var(--gutter) 40px",
         position: "relative",
         overflow: "hidden",
       }}
@@ -163,7 +148,7 @@ function Hero() {
           position: "absolute",
           inset: 0,
           background:
-            "linear-gradient(90deg, rgba(240,235,224,0.92) 0%, rgba(240,235,224,0.72) 48%, rgba(240,235,224,0.12) 74%, rgba(240,235,224,0) 100%)",
+            "linear-gradient(90deg, rgba(246,248,253,0.92) 0%, rgba(246,248,253,0.72) 48%, rgba(246,248,253,0.12) 74%, rgba(246,248,253,0) 100%)",
           pointerEvents: "none",
         }}
         aria-hidden="true"
@@ -176,47 +161,58 @@ function Hero() {
           gridTemplateColumns: "1fr",
           alignItems: "center",
           width: "100%",
-          maxWidth: 1080,
+          maxWidth: "none",
           margin: "0 auto",
         }}
       >
         <div style={{ zIndex: 2 }}>
           <div style={fade(0.08)}>
-            <span className="slabel">
-              Solar Inverter Repair Specialists · Noida, India
-            </span>
+            <h1 className="slabel" style={{ margin: "0 0 12px" }}>
+              Solar Inverter Repair · Design, EPC &amp; PMC · IoT &amp; SCADA Services
+            </h1>
           </div>
-          <h1
+          <p
             className="home-hero-title"
             style={{
               ...fade(0.22),
-              fontFamily: "'Cormorant Garamond', serif",
-              fontSize: "clamp(2.8rem, 5.5vw, 5.2rem)",
-              fontWeight: 700,
-              color: "#052e2b",
-              lineHeight: 1.06,
+              fontSize: "clamp(1.5rem, 2.2vw, 1.75rem)",
+              fontWeight: 400,
+              color: "var(--ink)",
+              lineHeight: 1.15,
               margin: "0 0 24px",
             }}
           >
-            India&apos;s Trusted
+            Repair. Engineer. Monitor.
             <br />
-            Solar Inverter Repair <em className="gi">Doctors.</em>
-          </h1>
+            Three Solar Services, One Expert Team.
+          </p>
           <p
             className="home-hero-copy"
             style={{
               ...fade(0.38),
-              fontSize: "clamp(0.93rem, 1.4vw, 1.08rem)",
-              color: "rgba(5, 46, 43, 0.82)",
+              fontSize: "0.9375rem",
+              color: "var(--ink-2)",
               lineHeight: 1.82,
-              maxWidth: "480px",
-              margin: "0 0 40px",
+              maxWidth: "70vw",
+              margin: "0 0 20px",
             }}
           >
-            Sunce Renewables is the end-to-end solar inverter repair and service
-            company — covering PCB-level solar inverter repair, maintenance &amp; AMC, SCADA monitoring, O&amp;M contracts, and
-            full project management from a single expert team.
+            Sunce Renewables designs, builds, maintains and monitors solar plants
+            across India — solar inverter repair, AMC &amp; O&amp;M; solar,
+            substation and transmission line design with EPC &amp; PMC; and IoT
+            &amp; SCADA monitoring, all from a single expert team.
           </p>
+          <div className="home-hero-svc" style={fade(0.45)}>
+            {HERO_SERVICES.map((h, i) => (
+              <Link key={h.href} href={h.href} className="home-hero-svc-item">
+                <span className="home-hero-svc-no">0{i + 1}</span>
+                <span>
+                  <span className="home-hero-svc-title">{h.title}</span>
+                  <span className="home-hero-svc-sub">{h.sub}</span>
+                </span>
+              </Link>
+            ))}
+          </div>
           <div
             className="home-hero-actions"
             style={{
@@ -224,23 +220,14 @@ function Hero() {
               display: "flex",
               gap: 12,
               flexWrap: "wrap",
-              marginBottom: 52,
+              marginBottom: 36,
             }}
           >
-            <Link
-              href="/login"
-              className="nv-erp btn-choco"
-              style={{
-                fontSize: "0.83rem",
-                fontWeight: 700,
-                padding: "10px 18px",
-                borderRadius: 10,
-              }}
-            >
-              {SERVICES_ICON} Solar Inverter Services
+            <Link href="/services" className="btn-choco">
+              {SERVICES_ICON} Our Services
             </Link>
             <button onClick={openWAModal} className="btn-dark">
-              Get a Free Quote →
+              Get a Free Quote <LuArrowRight size={16} style={{ verticalAlign: "-3px" }} aria-hidden />
             </button>
           </div>
           <div
@@ -248,10 +235,10 @@ function Hero() {
             style={{
               ...fade(0.66),
               background: "#fff",
-              border: "1px solid var(--border)",
+              border: "1px solid var(--border-site)",
               borderRadius: 18,
-              padding: "22px 0",
-              boxShadow: "0 4px 24px rgba(44,26,14,0.07)",
+              padding: "16px 0",
+              boxShadow: "0 4px 24px rgba(20,27,52,0.07)",
             }}
           >
             <div
@@ -266,7 +253,7 @@ function Hero() {
                     flex: 1,
                     textAlign: "center",
                     borderRight:
-                      i < arr.length - 1 ? "1px solid var(--border)" : "none",
+                      i < arr.length - 1 ? "1px solid var(--border-site)" : "none",
                     padding: "4px 10px",
                   }}
                 >
@@ -282,10 +269,9 @@ function Hero() {
                   </div>
                   <div
                     style={{
-                      fontFamily: "'Cormorant Garamond', serif",
-                      fontSize: "1.55rem",
-                      fontWeight: 700,
-                      color: "var(--brown)",
+                      fontSize: "1.125rem",
+                      fontWeight: 400,
+                      color: "var(--ink)",
                       lineHeight: 1.1,
                     }}
                   >
@@ -293,12 +279,12 @@ function Hero() {
                   </div>
                   <div
                     style={{
-                      fontSize: "0.62rem",
-                      color: "var(--brown-light)",
+                      fontSize: "0.6875rem",
+                      color: "var(--ink-2)",
                       letterSpacing: "0.1em",
                       textTransform: "uppercase",
                       marginTop: 2,
-                      fontWeight: 600,
+                      fontWeight: 400,
                     }}
                   >
                     {s.label}
@@ -313,42 +299,45 @@ function Hero() {
   );
 }
 
+const HERO_SERVICES = [
+  { title: "Solar Inverter", sub: "Repair · AMC · O&M", href: "/services/solar-inverter" },
+  { title: "Design, EPC & PMC", sub: "Solar · Substation · TL", href: "/services/design-epc-pmc" },
+  { title: "IoT & SCADA", sub: "Real-time monitoring", href: "/services/iot-scada" },
+];
+
 function CuttingEdgeIntro() {
-  const navy = "#233E99";
+  const navy = "var(--brand)";
 
   return (
-    <section style={{ background: "#fff", padding: "96px 6vw 0", overflow: "hidden" }}>
-      <div className="rv" style={{ maxWidth: 1120, margin: "0 auto", textAlign: "center" }}>
+    <section style={{ background: "#fff", padding: "40px var(--gutter) 0", overflow: "hidden" }}>
+      <div className="rv" style={{ margin: "0 auto", textAlign: "center" }}>
         <h2
           style={{
-            fontFamily: "'Outfit', sans-serif",
-            fontSize: "clamp(1.85rem, 3.2vw, 2.6rem)",
-            fontWeight: 800,
-            color: navy,
+            fontSize: "clamp(1.25rem, 1.7vw, 1.375rem)",
+            fontWeight: 400,
+            color: "#000",
             lineHeight: 1.2,
             margin: "0 auto",
           }}
         >
-          Sunce&apos;s Cutting-Edge Solutions: Elevating Human Life and Industry
-          with Expert Solar Inverter Services
+          One Partner Across the Solar Project Lifecycle
         </h2>
         <p
           style={{
             margin: "18px auto 0",
             maxWidth: 980,
-            fontSize: "1rem",
+            fontSize: "0.875rem",
             lineHeight: 1.9,
-            color: "rgba(44,26,14,0.72)",
+            color: "var(--ink-2)",
           }}
         >
-          At Sunce, we provide expert services like{" "}
-          <em>Solar Inverter Maintenance</em>, <em>Solar Inverter Repair</em>, and{" "}
-          <em>Solar Inverter AMC</em> to enhance industries and improve lives. With
-          a focus on innovation and technology, our skilled Solar Inverter
-          Technicians deliver reliable solutions for{" "}
-          <em>Solar Inverter Breakdown</em> and other needs. Trust us for
-          cutting-edge Solar Inverter Repair &amp; Services in India designed to
-          drive progress and ensure long-term value.
+          From the first design drawing to years of reliable generation, Sunce
+          covers three service lines: <strong>Solar Inverter</strong>{" "}repair,
+          AMC and plant O&amp;M; <strong>Design, EPC &amp; PMC</strong>{" "}for solar
+          plants, substations up to 400 kV and transmission lines up to 765 kV;
+          and <strong>IoT &amp; SCADA</strong>{" "}monitoring with our own SNet
+          devices. Project owners, EPC firms and lenders across India rely on us
+          for engineering they can build on and plants that keep performing.
         </p>
       </div>
 
@@ -359,7 +348,7 @@ function CuttingEdgeIntro() {
           gridTemplateColumns: "1.08fr 0.92fr",
           gap: "70px",
           alignItems: "start",
-          maxWidth: 1200,
+          maxWidth: "none",
           margin: "70px auto 0",
           paddingBottom: 96,
         }}
@@ -373,11 +362,10 @@ function CuttingEdgeIntro() {
               top: "-6px",
               writingMode: "vertical-rl",
               transform: "rotate(180deg)",
-              fontFamily: "'Outfit', sans-serif",
-              fontWeight: 800,
+              fontWeight: 400,
               fontSize: "clamp(4.2rem, 6vw, 6.2rem)",
               letterSpacing: "0.14em",
-              color: "rgba(44,26,14,0.06)",
+              color: "rgba(20,27,52,0.06)",
               userSelect: "none",
               pointerEvents: "none",
               lineHeight: 1,
@@ -390,8 +378,8 @@ function CuttingEdgeIntro() {
               background: "#fff",
               borderRadius: 0,
               overflow: "hidden",
-              boxShadow: "0 18px 55px rgba(44,26,14,0.12)",
-              border: "1px solid rgba(44,26,14,0.08)",
+              boxShadow: "0 18px 55px rgba(20,27,52,0.12)",
+              border: "1px solid rgba(20,27,52,0.08)",
             }}
           >
             <img
@@ -409,11 +397,11 @@ function CuttingEdgeIntro() {
         <div className="rv" style={{ paddingTop: 10 }}>
           <div
             style={{
-              fontSize: "0.78rem",
-              fontWeight: 800,
+              fontSize: "0.75rem",
+              fontWeight: 400,
               letterSpacing: "0.12em",
               textTransform: "uppercase",
-              color: navy,
+              color: "var(--ink)",
               marginBottom: 10,
             }}
           >
@@ -421,17 +409,17 @@ function CuttingEdgeIntro() {
           </div>
           <h3
             style={{
-              fontSize: "clamp(2rem, 3.1vw, 2.8rem)",
-              fontWeight: 900,
+              fontSize: "clamp(1.25rem, 1.7vw, 1.375rem)",
+              fontWeight: 400,
               letterSpacing: "-0.02em",
-              color: "#0b1220",
-              lineHeight: 1.12,
+              color: "var(--ink)",
+              lineHeight: 1.35,
               margin: "0 0 16px",
             }}
           >
             Find Out More About Us
           </h3>
-          <p style={{ fontSize: "0.98rem", color: "rgba(44,26,14,0.62)", lineHeight: 1.9, marginBottom: 18 }}>
+          <p style={{ fontSize: "0.875rem", color: "var(--ink-2)", lineHeight: 1.9, marginBottom: 18 }}>
             At Sunce, established in 2016 by three visionary technocrats, we
             believe in redefining the way businesses and products are developed.
             Our unique approach focuses on a market-pull orientation rather than
@@ -439,12 +427,13 @@ function CuttingEdgeIntro() {
             creating technology solutions, we ensure customer satisfaction and
             market readiness for our products.
           </p>
-          <p style={{ fontSize: "0.98rem", color: "rgba(44,26,14,0.62)", lineHeight: 1.9, marginBottom: 26 }}>
-            Whether it&apos;s Solar Inverter Maintenance, Solar Inverter Repair,
-            or handling a sudden Solar Inverter Breakdown, our services are
-            tailored to meet market demands effectively.
+          <p style={{ fontSize: "0.875rem", color: "var(--ink-2)", lineHeight: 1.9, marginBottom: 26 }}>
+            Whether it&apos;s engineering a new solar plant or substation,
+            managing a project through construction and commissioning, repairing
+            an inverter breakdown, or monitoring a running plant in real time,
+            our services are tailored to meet market demands effectively.
           </p>
-          <p style={{ fontSize: "0.98rem", color: "rgba(44,26,14,0.62)", lineHeight: 1.9, marginBottom: 26 }}>
+          <p style={{ fontSize: "0.875rem", color: "var(--ink-2)", lineHeight: 1.9, marginBottom: 26 }}>
             Our commercial mindset drives our mission at Sunce. We bring together
             entrepreneurial thinkers with exceptional technical expertise and
             business acumen. With over 350 skilled professionals, we&apos;ve
@@ -452,100 +441,10 @@ function CuttingEdgeIntro() {
             business growth.
           </p>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
-            <Link
-              href="/about"
-              className="btn-dark"
-              style={{
-                padding: "14px 28px",
-                borderRadius: 10,
-                background: "var(--brown)",
-                color: "#fff",
-                fontFamily: "'Outfit', sans-serif",
-                fontSize: "0.85rem",
-                fontWeight: 900,
-                textDecoration: "none",
-                display: "inline-flex",
-                alignItems: "center",
-                boxShadow: "0 10px 22px rgba(44,26,14,0.20)",
-                transition: "transform .2s, box-shadow .2s, background .2s",
-                lineHeight: 1,
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = "translateY(-1px)";
-                e.currentTarget.style.background = "rgba(44,26,14,0.96)";
-                e.currentTarget.style.boxShadow =
-                  "0 14px 30px rgba(44,26,14,0.26)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = "translateY(0)";
-                e.currentTarget.style.background = "var(--brown)";
-                e.currentTarget.style.boxShadow =
-                  "0 10px 22px rgba(44,26,14,0.20)";
-              }}
-            >
-              Explore Now
-            </Link>
-            <Link
-              href="/login"
-              style={{
-                padding: "12px 18px",
-                borderRadius: 10,
-                border: "1.5px solid rgba(44,26,14,0.22)",
-                background: "transparent",
-                color: "rgba(44,26,14,0.86)",
-                fontFamily: "'Outfit', sans-serif",
-                fontSize: "0.85rem",
-                fontWeight: 700,
-                textDecoration: "none",
-                display: "inline-flex",
-                alignItems: "center",
-                transition: "all .2s",
-                lineHeight: 1,
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = "rgba(13,148,136,0.42)";
-                e.currentTarget.style.background = "rgba(13,148,136,0.06)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = "rgba(13,148,136,0.22)";
-                e.currentTarget.style.background = "transparent";
-              }}
-            >
-              Log In
-            </Link>
-            <Link
-              href="/signup"
-              style={{
-                padding: "12px 18px",
-                borderRadius: 10,
-                background: "linear-gradient(135deg,#0d9488,#14b8a6)",
-                color: "#fff",
-                border: "none",
-                fontFamily: "'Outfit', sans-serif",
-                fontSize: "0.85rem",
-                fontWeight: 800,
-                cursor: "pointer",
-                textDecoration: "none",
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 6,
-                boxShadow: "0 6px 18px rgba(13,148,136,.22)",
-                transition: "transform .2s, box-shadow .2s",
-                lineHeight: 1,
-                whiteSpace: "nowrap",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = "translateY(-1px)";
-                e.currentTarget.style.boxShadow =
-                  "0 10px 22px rgba(107,58,31,.28)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = "translateY(0)";
-                e.currentTarget.style.boxShadow =
-                  "0 6px 18px rgba(107,58,31,.22)";
-              }}
-            >
-              Raise a Ticket <span aria-hidden>→</span>
+            <Link href="/about" className="btn-choco">Explore Now</Link>
+            <Link href="/login" className="btn-dark">Log In</Link>
+            <Link href="/signup" className="btn-dark">
+              Raise a Ticket <LuArrowRight size={16} aria-hidden />
             </Link>
           </div>
         </div>
@@ -595,11 +494,11 @@ function ProductsShowcaseCard({
         style={{
           borderRadius: 0,
           overflow: "hidden",
-          border: isCenter ? "none" : "1px solid rgba(12,59,92,0.12)",
-          background: isCenter ? navy : "#f6f8fb",
+          border: isCenter ? "none" : "1px solid rgba(35,62,153,0.12)",
+          background: isCenter ? navy : "var(--brand-mist)",
           boxShadow: isCenter
-            ? "0 26px 70px rgba(12,59,92,0.28)"
-            : "0 14px 40px rgba(44,26,14,0.10)",
+            ? "0 26px 70px rgba(35,62,153,0.28)"
+            : "0 14px 40px rgba(20,27,52,0.10)",
           transform: isCenter ? "translateY(-6px)" : "none",
           transition: "transform 0.25s ease, box-shadow 0.25s ease",
         }}
@@ -607,19 +506,20 @@ function ProductsShowcaseCard({
         <div
           style={{
             height: 210,
-            display: "grid",
-            placeItems: "center",
+            padding: 16,
+            boxSizing: "border-box",
+            overflow: "hidden",
             background: "#fff",
             margin: isCenter ? "28px 28px 0" : "22px 22px 0",
-            border: "1px solid rgba(44,26,14,0.08)",
+            border: "1px solid rgba(20,27,52,0.08)",
           }}
         >
           <img
             src={item.img}
             alt={item.title}
             style={{
-              maxWidth: "86%",
-              maxHeight: "86%",
+              width: "100%",
+              height: "100%",
               objectFit: "contain",
               display: "block",
             }}
@@ -631,7 +531,7 @@ function ProductsShowcaseCard({
         <div
           style={{
             padding: isCenter ? "18px 28px 24px" : "16px 22px 22px",
-            color: isCenter ? "#fff" : "#0b1220",
+            color: isCenter ? "#fff" : "var(--ink)",
             minHeight: 66,
             display: "flex",
             alignItems: "flex-end",
@@ -639,8 +539,8 @@ function ProductsShowcaseCard({
         >
           <div
             style={{
-              fontSize: "0.78rem",
-              fontWeight: 800,
+              fontSize: "0.75rem",
+              fontWeight: 400,
               letterSpacing: "0.02em",
               opacity: isCenter ? 0.95 : 0.78,
             }}
@@ -662,20 +562,20 @@ function ProductsShowcase() {
   const prev = (active - 1 + len) % len;
   const next = (active + 1) % len;
 
-  const navy = "#0c3b5c";
+  const navy = "var(--brand)";
 
   return (
     <section
       id="products"
       style={{
         background:
-          "linear-gradient(180deg, #ffffff 0%, #ffffff 44%, #f2f7fb 100%)",
-        padding: "0 0 110px",
+          "linear-gradient(180deg, #ffffff 0%, #ffffff 44%, var(--brand-mist) 100%)",
+        padding: "0 0 56px",
       }}
     >
       <div
         style={{
-          background: "linear-gradient(180deg, #14181e 0%, #0c0f14 100%)",
+          background: "linear-gradient(180deg, var(--brand-deep) 0%, #0b1433 100%)",
           color: "#fff",
           borderTop: "1px solid rgba(255,255,255,0.06)",
           borderBottom: "1px solid rgba(255,255,255,0.08)",
@@ -684,9 +584,9 @@ function ProductsShowcase() {
         <div
           className="rv"
           style={{
-            maxWidth: 1200,
+            maxWidth: "none",
             margin: "0 auto",
-            padding: "22px 6vw",
+            padding: "22px var(--gutter)",
             display: "grid",
             gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))",
             gap: 0,
@@ -708,17 +608,17 @@ function ProductsShowcase() {
                 padding: "4px 10px",
               }}
             >
-              <div style={{ fontSize: "1.25rem", fontWeight: 900, letterSpacing: "-0.01em" }}>
+              <div style={{ fontSize: "1.125rem", fontWeight: 400, letterSpacing: "-0.01em" }}>
                 {s.val}
               </div>
               <div
                 style={{
-                  fontSize: "0.62rem",
+                  fontSize: "0.6875rem",
                   opacity: 0.7,
                   marginTop: 3,
                   letterSpacing: "0.06em",
                   textTransform: "uppercase",
-                  fontWeight: 700,
+                  fontWeight: 400,
                 }}
               >
                 {s.label}
@@ -728,15 +628,15 @@ function ProductsShowcase() {
         </div>
       </div>
 
-      <div style={{ maxWidth: 1200, margin: "0 auto", padding: "92px 6vw 0" }}>
+      <div style={{ margin: "0 auto", padding: "56px var(--gutter) 0" }}>
         <div className="rv" style={{ textAlign: "center" }}>
           <div
             style={{
-              fontSize: "0.68rem",
-              fontWeight: 900,
+              fontSize: "0.6875rem",
+              fontWeight: 400,
               letterSpacing: "0.16em",
               textTransform: "uppercase",
-              color: "rgba(12,59,92,0.75)",
+              color: "var(--ink-2)",
               marginBottom: 10,
             }}
           >
@@ -744,11 +644,10 @@ function ProductsShowcase() {
           </div>
           <h2
             style={{
-              fontFamily: "'Outfit', sans-serif",
-              fontSize: "clamp(2rem, 3.4vw, 2.9rem)",
-              fontWeight: 900,
-              color: "#0b1220",
-              lineHeight: 1.1,
+              fontSize: "clamp(1.25rem, 1.7vw, 1.375rem)",
+              fontWeight: 400,
+              color: "var(--ink)",
+              lineHeight: 1.2,
               margin: "0 0 34px",
             }}
           >
@@ -788,11 +687,11 @@ function ProductsShowcase() {
         <div
           className="wg"
           style={{
-            marginTop: 74,
+            marginTop: 48,
             display: "grid",
             gridTemplateColumns: "1fr 1fr",
-            gap: 36,
-            alignItems: "center",
+            gap: 24,
+            alignItems: "stretch",
           }}
         >
           <div
@@ -800,39 +699,43 @@ function ProductsShowcase() {
             style={{
               background: navy,
               color: "#fff",
-              padding: "34px 34px 30px",
-              boxShadow: "0 28px 70px rgba(12,59,92,0.25)",
+              padding: "28px 30px",
+              boxShadow: "0 12px 32px rgba(35,62,153,0.18)",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
             }}
           >
-            <div style={{ fontSize: "0.68rem", fontWeight: 900, letterSpacing: "0.14em", textTransform: "uppercase", opacity: 0.85 }}>
+            <div style={{ fontSize: "0.6875rem", fontWeight: 400, letterSpacing: "0.14em", textTransform: "uppercase", opacity: 0.85 }}>
               Why choose us
             </div>
-            <h3 style={{ margin: "10px 0 8px", fontSize: "1.5rem", fontWeight: 900, lineHeight: 1.12 }}>
-              Solar Inverter Repair Service
+            <h3 style={{ margin: "10px 0 8px", fontSize: "0.9375rem", fontWeight: 400, lineHeight: 1.35 }}>
+              Design, Build, Maintain &amp; Monitor
             </h3>
-            <p style={{ margin: "0 0 18px", opacity: 0.9, fontSize: "0.86rem", lineHeight: 1.75 }}>
-              We do all makes &amp; out of warranty. Experience unmatched expertise in inverter repairs for all leading brands, ensuring optimal performance and extended longevity.
+            <p style={{ margin: "0 0 18px", opacity: 0.9, fontSize: "0.8125rem", lineHeight: 1.75 }}>
+              One accountable team for the whole life of your solar asset — ISO 9001 certified, with 3150 MW+ of projects delivered.
             </p>
-            <div style={{ marginTop: 16, fontSize: "0.78rem", fontWeight: 800, opacity: 0.95 }}>
-              Package Includes:
+            <div style={{ marginTop: 16, fontSize: "0.75rem", fontWeight: 400, opacity: 0.95 }}>
+              Our Service Lines:
             </div>
-            <ul style={{ margin: "10px 0 22px 18px", padding: 0, lineHeight: 1.85, opacity: 0.9, fontSize: "0.84rem" }}>
-              <li>All kinds of string inverter</li>
-              <li>Central inverter</li>
-              <li>SCADA System</li>
-              <li>Expert Guidance</li>
+            <ul style={{ margin: "10px 0 22px 18px", padding: 0, lineHeight: 1.85, opacity: 0.9, fontSize: "0.75rem" }}>
+              <li>Solar inverter repair, AMC &amp; O&amp;M — all makes, out of warranty</li>
+              <li>Solar, substation &amp; transmission line design</li>
+              <li>EPC, PMC &amp; Lender&apos;s Independent Engineering</li>
+              <li>IoT &amp; SCADA plant monitoring</li>
             </ul>
             <button
               type="button"
               onClick={openWAModal}
               style={{
-                background: "#1f3f8f",
-                color: "#fff",
+                alignSelf: "flex-start",
+                background: "#fff",
+                color: "var(--brand)",
                 border: "none",
                 borderRadius: 8,
-                padding: "12px 18px",
-                fontWeight: 800,
-                fontSize: "0.78rem",
+                padding: "10px 18px",
+                fontWeight: 400,
+                fontSize: "0.75rem",
                 letterSpacing: "0.08em",
                 textTransform: "uppercase",
                 cursor: "pointer",
@@ -842,22 +745,22 @@ function ProductsShowcase() {
             </button>
           </div>
 
-	          <div className="rv" style={{ display: "flex", justifyContent: "center" }}>
-	            <div
-	              style={{
-	                width: "100%",
-	                maxWidth: 520,
-	                background: "#fff",
-	                border: "1px solid rgba(44,26,14,0.1)",
-	                boxShadow: "0 16px 50px rgba(44,26,14,0.10)",
-	                overflow: "hidden",
-	                aspectRatio: "16/9",
-	              }}
-	            >
+	          <div className="rv" style={{ display: "flex" }}>
+            <div
+              style={{
+                width: "100%",
+                minHeight: 260,
+                position: "relative",
+                background: "#fff",
+                border: "1px solid rgba(20,27,52,0.1)",
+                boxShadow: "0 12px 32px rgba(20,27,52,0.10)",
+                overflow: "hidden",
+              }}
+            >
 	              <img
 	                src="/4.webp"
-	                alt="Sunce repair workshop"
-	                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+	                alt="Sunce Renewables team at work"
+	                style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" }}
 	                onError={(e) => {
 	                  (e.currentTarget as HTMLImageElement).style.display = "none";
 	                }}
@@ -872,39 +775,28 @@ function ProductsShowcase() {
 
 function Ticker() {
   const items = [
-    "Solar Inverter Repair",
+    "Solar Inverter Repair & AMC",
     "PCB Card-Level Diagnostics",
-    "Remote Monitoring · SCADA",
-    "Operation & Maintenance",
-    "Design / PMC",
-    "IoT Solutions",
     "Out-of-Warranty Services",
+    "Operation & Maintenance",
+    "Solar & Substation Design",
+    "Transmission Line Design",
+    "EPC & PMC",
+    "Lender's Independent Engineering",
+    "IoT & SCADA Monitoring",
+    "Remote Plant Monitoring",
+    "IoT Solutions",
     "Pan India Coverage",
   ];
 
-  const dbl = [...items, ...items];
   return (
-    <div style={{ background: "var(--brown)", padding: "12px 0", overflow: "hidden" }}>
-      <div className="tk-track">
-        {dbl.map((item, i) => (
-          <span
-            key={i}
-            style={{
-              padding: "0 36px",
-              fontSize: "0.76rem",
-              fontWeight: 600,
-              color: "var(--cream)",
-              letterSpacing: "0.12em",
-              textTransform: "uppercase",
-              flexShrink: 0,
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 10,
-            }}
-          >
-            <LuSunMedium size={14} />
-            {item}
-          </span>
+    <div style={{ background: "var(--brand-deep)", padding: "16px var(--gutter)" }}>
+      <div className="tk-grid">
+        {items.map((item) => (
+          <div key={item} className="tk-cell">
+            <LuSunMedium size={14} aria-hidden />
+            <span>{item}</span>
+          </div>
         ))}
       </div>
     </div>
@@ -917,72 +809,65 @@ const SERVICES: Array<{
   sub: string;
   desc: string;
   img: string;
+  href: string;
   tag: string | null;
   fit?: "cover" | "contain";
   pos?: string;
 }> = [
   {
     Icon: LuWrench,
-    title: "Solar Inverter Repair",
-    sub: "PCB & Card-Level Diagnostics",
-    desc: "Deep component-level repair for all major brands — Sungrow, Solax, ABB, Delta. We restore out-of-warranty inverters that others would replace.",
+    title: "Solar Inverter",
+    sub: "Repair · Maintenance & AMC · O&M",
+    desc: "Component-level repair for all major brands, preventive maintenance, AMCs and complete plant O&M — we restore inverters that others would replace.",
+    img: "/design.png.webp",
+    href: "/services/solar-inverter",
+    tag: null,
+    fit: "contain",
+    pos: "center",
+  },
+  {
+    Icon: LuChartColumn,
+    title: "Design, EPC & PMC",
+    sub: "Solar · Substation · Transmission Line",
+    desc: "IEC / IS compliant design engineering, EPC and independent project management — from DPR through construction supervision to commissioning.",
     img: "/sunce1.jpeg",
-    tag: "Most Popular",
+    href: "/services/design-epc-pmc",
+    tag: null,
     fit: "contain",
     pos: "center",
   },
   {
     Icon: LuChartBar,
-    title: "Remote Monitoring / SCADA",
-    sub: "IoT-Enabled Plant Intelligence",
-    desc: "Real-time performance dashboards with automated alerts and analytics. Full plant visibility from anywhere, 24/7.",
+    title: "IoT & SCADA",
+    sub: "Real-Time Plant Monitoring",
+    desc: "Inverter and string-level monitoring with our own SNet devices, live dashboards and automated alerts — full plant visibility from anywhere.",
     img: "/sunce2.jpg",
+    href: "/services/iot-scada",
     tag: null,
     fit: "cover",
     pos: "center 35%",
-  },
-  {
-    Icon: LuTruck,
-    title: "Operation & Maintenance",
-    sub: "Preventive & Corrective O&M",
-    desc: "Annual maintenance contracts with rapid-response field teams across India. Minimise downtime, maximise ROI.",
-    img: "/sunce4.jpg",
-    tag: null,
-    fit: "cover",
-    pos: "center",
-  },
-  {
-    Icon: LuChartColumn,
-    title: "Design / PMC",
-    sub: "End-to-End Project Management",
-    desc: "From DPR and tendering through construction supervision to final commissioning — one trusted partner for your entire solar journey.",
-    img: "/design.png.webp",
-    tag: null,
-    fit: "contain",
-    pos: "center",
   },
 ];
 
 function Services() {
   return (
-    <section id="services" style={{ background: "var(--cream-mid)", padding: "110px 6vw" }}>
-      <div className="rv" style={{ textAlign: "center", marginBottom: 60 }}>
+    <section id="services" style={{ background: "var(--cream-mid)", padding: "64px var(--gutter)" }}>
+      <div className="rv" style={{ textAlign: "center", marginBottom: 36 }}>
         <span className="slabel">What We Do</span>
         <h2
           style={{
-            fontFamily: "'Cormorant Garamond', serif",
-            fontSize: "clamp(2.2rem, 4.5vw, 3.6rem)",
-            fontWeight: 700,
-            color: "var(--brown)",
-            lineHeight: 1.08,
+            fontSize: "clamp(1.25rem, 1.7vw, 1.375rem)",
+            fontWeight: 400,
+            color: "var(--ink)",
+            lineHeight: 1.2,
           }}
         >
-          Complete Solar Energy <em className="gi">Services</em>
+          Complete Solar Energy Services
         </h2>
       </div>
-      <div className="sg" style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: 22 }}>
+      <div className="sg" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 22 }}>
         {SERVICES.map((s, i) => (
-          <div key={i} className="rv sc" style={{ transitionDelay: `${i * 0.09}s` }}>
+          <Link key={i} href={s.href} className="rv sc" style={{ transitionDelay: `${i * 0.09}s`, display: "block", textDecoration: "none" }}>
             <div style={{ height: "clamp(190px, 22vw, 240px)", overflow: "hidden", background: "var(--cream-dark)", position: "relative" }}>
               <img
                 className={`sc-img ${s.fit === "contain" ? "contain" : ""}`}
@@ -996,18 +881,18 @@ function Services() {
                   (e.currentTarget as HTMLImageElement).style.display = "none";
                 }}
               />
-              <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(44,26,14,0.35) 0%, transparent 55%)" }} />
-              <div style={{ position: "absolute", top: 14, left: 14, background: "rgba(240,235,224,0.88)", backdropFilter: "blur(6px)", border: "1px solid var(--border-mid)", borderRadius: 9, padding: "8px 10px", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--brown)" }}>
+              <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(20,27,52,0.35) 0%, transparent 55%)" }} />
+              <div style={{ position: "absolute", top: 14, left: 14, background: "rgba(246,248,253,0.88)", backdropFilter: "blur(6px)", border: "1px solid var(--border-mid)", borderRadius: 9, padding: "8px 10px", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--ink)" }}>
                 <s.Icon size={18} />
               </div>
-              {s.tag && <div style={{ position: "absolute", top: 14, right: 14, background: "var(--gold-warm)", color: "var(--brown)", padding: "3px 11px", borderRadius: 50, fontSize: "0.66rem", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase" }}>{s.tag}</div>}
+              {s.tag && <div style={{ position: "absolute", top: 14, right: 14, background: "var(--gold-warm)", color: "var(--ink)", padding: "3px 11px", borderRadius: 50, fontSize: "0.6875rem", fontWeight: 400, letterSpacing: "0.08em", textTransform: "uppercase" }}>{s.tag}</div>}
             </div>
             <div style={{ padding: "24px 24px 28px" }}>
-              <div style={{ fontSize: "0.7rem", color: "var(--gold)", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 6 }}>{s.sub}</div>
-              <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.45rem", fontWeight: 700, color: "var(--brown)", marginBottom: 11 }}>{s.title}</h3>
-              <p style={{ fontSize: "0.88rem", color: "var(--brown-light)", lineHeight: 1.72 }}>{s.desc}</p>
+              <div style={{ fontSize: "0.6875rem", color: "var(--ink)", fontWeight: 400, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 6 }}>{s.sub}</div>
+              <h3 style={{ fontSize: "0.9375rem", fontWeight: 400, color: "var(--ink)", marginBottom: 11 }}>{s.title}</h3>
+              <p style={{ fontSize: "0.8125rem", color: "var(--ink-2)", lineHeight: 1.72 }}>{s.desc}</p>
             </div>
-          </div>
+          </Link>
         ))}
       </div>
     </section>
@@ -1015,29 +900,29 @@ function Services() {
 }
 
 function About() {
-  const sp = ["Design / PMC", "SCADA Monitoring", "O&M Services", "IoT Solutions", "PCB Card Repair", "Pan India Coverage"];
+  const sp = ["Solar Inverter Repair & AMC", "Plant O&M", "Solar & Substation Design", "EPC & PMC", "IoT & SCADA Monitoring", "Pan India Coverage"];
   return (
-    <section style={{ background: "var(--cream)", padding: "110px 6vw" }}>
+    <section style={{ background: "var(--cream)", padding: "64px var(--gutter)" }}>
       <div className="ag" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "72px", alignItems: "center" }}>
         <div className="rv mg" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gridTemplateRows: "250px 200px", gap: 14, position: "relative" }}>
-          <div className="mi" style={{ gridRow: "1/3" }}><img src="/sunce2.jpg" alt="Sunce Renewables solar inverter repair team in Noida" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }} /></div>
-          <div className="mi"><img src="/sunce4.jpg" alt="Solar inverter PCB repair at Sunce workshop" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }} /></div>
+          <div className="mi" style={{ gridRow: "1/3" }}><img src="/sunce2.jpg" alt="Sunce Renewables team in Noida" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }} /></div>
+          <div className="mi"><img src="/sunce4.jpg" alt="Sunce Renewables solar project work" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }} /></div>
           <div className="mi"><img src="/sunce1.jpeg" alt="Rooftop solar plant maintained by Sunce Renewables" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }} /></div>
-          <div style={{ position: "absolute", bottom: -22, right: -22, zIndex: 3, background: "var(--brown)", color: "var(--cream)", borderRadius: 16, padding: "18px 22px", textAlign: "center", boxShadow: "0 12px 36px rgba(44,26,14,0.22)" }}>
-            <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "2.2rem", fontWeight: 700, lineHeight: 1 }}>7+</div>
-            <div style={{ fontSize: "0.66rem", letterSpacing: "0.1em", textTransform: "uppercase", fontWeight: 600, color: "var(--gold-warm)", marginTop: 3 }}>Years of<br />Excellence</div>
+          <div style={{ position: "absolute", bottom: -22, right: -22, zIndex: 3, background: "var(--brown)", color: "var(--cream)", borderRadius: 16, padding: "18px 22px", textAlign: "center", boxShadow: "0 12px 36px rgba(20,27,52,0.22)" }}>
+            <div style={{ fontSize: "1.875rem", fontWeight: 400, lineHeight: 1 }}>7+</div>
+            <div style={{ fontSize: "0.6875rem", letterSpacing: "0.1em", textTransform: "uppercase", fontWeight: 400, color: "rgba(255,255,255,0.8)", marginTop: 3 }}>Years of<br />Excellence</div>
           </div>
         </div>
         <div className="rv" style={{ transitionDelay: "0.15s" }}>
           <span className="slabel">Who We Are</span>
-          <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 700, color: "var(--brown)", lineHeight: 1.1, marginBottom: 20 }}>Powering India&apos;s Clean <em className="gi">Energy Future</em></h2>
-          <p style={{ fontSize: "0.96rem", color: "var(--brown-light)", lineHeight: 1.82, marginBottom: 16 }}>Founded in 2017, Sunce Renewables Pvt. Ltd. is headquartered in Sector 63, NOIDA. We provide innovative products and service solutions — delivering expert consultancy from project conception all the way to commissioning.</p>
-          <p style={{ fontSize: "0.96rem", color: "var(--brown-light)", lineHeight: 1.82, marginBottom: 34 }}>Our certified <strong style={{ color: "var(--brown)", fontWeight: 600 }}>&quot;Solar Inverter Doctors&quot;</strong> bring PCB-level card repair expertise that most service providers simply don&apos;t offer — restoring out-of-warranty inverters and preventing costly replacements.</p>
+          <h2 style={{ fontSize: "clamp(1.25rem, 1.7vw, 1.375rem)", fontWeight: 400, color: "var(--ink)", lineHeight: 1.2, marginBottom: 20 }}>Powering India&apos;s Clean Energy Future</h2>
+          <p style={{ fontSize: "0.875rem", color: "var(--ink-2)", lineHeight: 1.82, marginBottom: 16 }}>Founded in 2017, Sunce Renewables Pvt. Ltd. is headquartered in Sector 63, NOIDA. We provide innovative products and service solutions — delivering expert consultancy from project conception all the way to commissioning.</p>
+          <p style={{ fontSize: "0.875rem", color: "var(--ink-2)", lineHeight: 1.82, marginBottom: 34 }}>Our engineers design solar plants, substations and transmission lines, manage projects through EPC and PMC, keep running plants healthy with PCB-level inverter repair and O&amp;M, and give owners full visibility through IoT &amp; SCADA monitoring.</p>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px 20px", marginBottom: 36 }}>
             {sp.map((item, i) => (
               <div key={i} style={{ display: "flex", alignItems: "center", gap: 9 }}>
-                <div style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--gold)", flexShrink: 0 }} />
-                <span style={{ fontSize: "0.88rem", color: "var(--brown-mid)", fontWeight: 500 }}>{item}</span>
+                <div style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--brand)", flexShrink: 0 }} />
+                <span style={{ fontSize: "0.8125rem", color: "var(--ink)", fontWeight: 400 }}>{item}</span>
               </div>
             ))}
           </div>
@@ -1049,28 +934,28 @@ function About() {
 
 const WHY: Array<{ Icon: IconType; title: string; desc: string }> = [
   { Icon: LuWrench, title: "Card-Level PCB Repair", desc: "Deep component diagnostics most providers skip. We repair what others replace." },
+  { Icon: LuChartColumn, title: "Standards-Compliant Design", desc: "IEC / IS compliant engineering for solar plants, substations up to 400 kV and lines up to 765 kV." },
+  { Icon: LuStar, title: "Independent PMC & LIE", desc: "Unbiased project management and lender's engineering, with 3150 MW+ of project exposure." },
+  { Icon: LuChartBar, title: "IoT-Enabled SCADA", desc: "Our own SNet devices and live dashboards maximising plant uptime and ROI." },
   { Icon: LuGlobe, title: "Pan India Reach", desc: "Remote monitoring + nationwide field teams for rapid on-site support." },
-  { Icon: LuStar, title: "Multi-Brand Certified", desc: "Sungrow, Solax, ABB, Delta and all major inverter brands serviced." },
-  { Icon: LuChartColumn, title: "IoT-Enabled SCADA", desc: "Predictive analytics dashboards maximising plant uptime and ROI." },
-  { Icon: LuStar, title: "5-Star Rated", desc: "8 Google reviews, all 5-star. Client trust built over 7+ years." },
   { Icon: LuTicket, title: "Single-Partner Approach", desc: "Design to decommission — one team, one point of contact, zero gaps." },
 ];
 
 function WhyUs() {
   return (
-    <section style={{ background: "var(--cream-mid)", padding: "110px 6vw" }}>
-      <div className="rv" style={{ textAlign: "center", marginBottom: 56 }}>
+    <section style={{ background: "var(--cream-mid)", padding: "64px var(--gutter)" }}>
+      <div className="rv" style={{ textAlign: "center", marginBottom: 36 }}>
         <span className="slabel">Why Sunce</span>
-        <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(2.2rem, 4.5vw, 3.6rem)", fontWeight: 700, color: "var(--brown)", lineHeight: 1.08 }}>The Sunce <em className="gi">Advantage</em></h2>
+        <h2 style={{ fontSize: "clamp(1.25rem, 1.7vw, 1.375rem)", fontWeight: 400, color: "var(--ink)", lineHeight: 1.2 }}>The Sunce Advantage</h2>
       </div>
       <div className="wg" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 18 }}>
         {WHY.map((w, i) => (
           <div key={i} className="rv wc" style={{ transitionDelay: `${i * 0.07}s` }}>
-            <div style={{ marginBottom: 14, color: "var(--brown)", opacity: 0.85 }}>
+            <div style={{ marginBottom: 14, color: "var(--brand)" }}>
               <w.Icon size={28} />
             </div>
-            <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.18rem", fontWeight: 700, color: "var(--brown)", marginBottom: 9 }}>{w.title}</h3>
-            <p style={{ fontSize: "0.86rem", color: "var(--brown-light)", lineHeight: 1.72 }}>{w.desc}</p>
+            <h3 style={{ fontSize: "0.9375rem", fontWeight: 400, color: "var(--ink)", marginBottom: 9 }}>{w.title}</h3>
+            <p style={{ fontSize: "0.8125rem", color: "var(--ink-2)", lineHeight: 1.72 }}>{w.desc}</p>
           </div>
         ))}
       </div>
@@ -1096,25 +981,25 @@ function Projects() {
     },
   ];
   return (
-    <section style={{ background: "var(--cream)", padding: "110px 6vw" }}>
-      <div className="rv" style={{ marginBottom: 52 }}>
+    <section style={{ background: "var(--cream)", padding: "64px var(--gutter)" }}>
+      <div className="rv" style={{ marginBottom: 36 }}>
         <span className="slabel">Our Work</span>
-        <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(2.2rem, 4.5vw, 3.6rem)", fontWeight: 700, color: "var(--brown)", lineHeight: 1.08 }}>Projects &amp; <em className="gi">Installations</em></h2>
+        <h2 style={{ fontSize: "clamp(1.25rem, 1.7vw, 1.375rem)", fontWeight: 400, color: "var(--ink)", lineHeight: 1.2 }}>Projects &amp; Installations</h2>
       </div>
       <div className="pg" style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr", gridTemplateRows: "270px 270px", gap: 16 }}>
         <div className="rv mi" style={{ gridRow: "1/3", position: "relative" }}>
           <img src={IMGS[0].src} alt={IMGS[0].label} style={{ width: "100%", height: "100%", objectFit: IMGS[0].fit ?? "cover", objectPosition: IMGS[0].pos ?? "center" }} onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }} />
-          <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, background: "linear-gradient(to top, rgba(44,26,14,0.65), transparent)", padding: "20px 18px 15px", borderRadius: "0 0 14px 14px" }}><span style={{ fontSize: "0.75rem", color: "var(--cream)", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase" }}>{IMGS[0].label}</span></div>
+          <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, background: "linear-gradient(to top, rgba(20,27,52,0.65), transparent)", padding: "20px 18px 15px", borderRadius: "0 0 14px 14px" }}><span style={{ fontSize: "0.6875rem", color: "var(--cream)", fontWeight: 400, letterSpacing: "0.08em", textTransform: "uppercase" }}>{IMGS[0].label}</span></div>
         </div>
         {IMGS.slice(1, 3).map((img, i) => (
           <div key={i} className="rv mi" style={{ position: "relative", transitionDelay: `${(i + 1) * 0.1}s` }}>
             <img src={img.src} alt={img.label} style={{ width: "100%", height: "100%", objectFit: img.fit ?? "cover", objectPosition: img.pos ?? "center" }} onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }} />
-            <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, background: "linear-gradient(to top, rgba(44,26,14,0.65), transparent)", padding: "16px 14px 12px", borderRadius: "0 0 14px 14px" }}><span style={{ fontSize: "0.7rem", color: "var(--cream)", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase" }}>{img.label}</span></div>
+            <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, background: "linear-gradient(to top, rgba(20,27,52,0.65), transparent)", padding: "16px 14px 12px", borderRadius: "0 0 14px 14px" }}><span style={{ fontSize: "0.6875rem", color: "var(--cream)", fontWeight: 400, letterSpacing: "0.08em", textTransform: "uppercase" }}>{img.label}</span></div>
           </div>
         ))}
         <div className="rv mi" style={{ gridColumn: "2/4", position: "relative", transitionDelay: "0.3s" }}>
           <img src={IMGS[3].src} alt={IMGS[3].label} style={{ width: "100%", height: "100%", objectFit: IMGS[3].fit ?? "cover", objectPosition: IMGS[3].pos ?? "center" }} onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }} />
-          <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, background: "linear-gradient(to top, rgba(44,26,14,0.65), transparent)", padding: "16px 14px 12px", borderRadius: "0 0 14px 14px" }}><span style={{ fontSize: "0.7rem", color: "var(--cream)", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase" }}>{IMGS[3].label}</span></div>
+          <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, background: "linear-gradient(to top, rgba(20,27,52,0.65), transparent)", padding: "16px 14px 12px", borderRadius: "0 0 14px 14px" }}><span style={{ fontSize: "0.6875rem", color: "var(--cream)", fontWeight: 400, letterSpacing: "0.08em", textTransform: "uppercase" }}>{IMGS[3].label}</span></div>
         </div>
       </div>
     </section>
@@ -1127,11 +1012,11 @@ function Projects() {
 function CTA() {
   const { openWAModal } = useModal();
   return (
-    <section style={{ padding: "80px 6vw", background: "#f0ebe0" }}>
-      <div className="rv" style={{ maxWidth: 1000, margin: "0 auto", textAlign: "center", background: "var(--brown)", padding: "60px 40px", borderRadius: 24, boxShadow: "0 20px 50px rgba(44,26,14,0.2)" }}>
-        <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(2rem, 4vw, 3rem)", color: "#fff", marginBottom: 20 }}>Ready to get started?</h2>
-        <p style={{ color: "rgba(255,255,255,0.8)", fontSize: "1.1rem", maxWidth: 600, margin: "0 auto 32px" }}>Contact our expert team today for a free consultation and quote for your solar inverter needs.</p>
-        <button onClick={openWAModal} className="btn-light" style={{ padding: "16px 36px", fontSize: "1rem" }}>Contact Us Now</button>
+    <section style={{ padding: "48px var(--gutter)", background: "var(--brand-soft)" }}>
+      <div className="rv" style={{ margin: "0 auto", textAlign: "center", background: "var(--brown)", padding: "60px 40px", borderRadius: 24, boxShadow: "0 20px 50px rgba(20,27,52,0.2)" }}>
+        <h2 style={{ fontSize: "clamp(1.25rem, 1.7vw, 1.375rem)", color: "#fff", marginBottom: 20 }}>Ready to get started?</h2>
+        <p style={{ color: "rgba(255,255,255,0.8)", fontSize: "0.9375rem", maxWidth: 600, margin: "0 auto 32px" }}>Contact our expert team today for a free consultation and quote for inverter service, design, EPC &amp; PMC, or SCADA monitoring.</p>
+        <button onClick={openWAModal} className="btn-light" style={{ padding: "16px 36px", fontSize: "0.875rem" }}>Contact Us Now</button>
       </div>
     </section>
   );
@@ -1146,6 +1031,7 @@ export default function HomePage() {
       <Hero />
       <Ticker />
       <CuttingEdgeIntro />
+      <Services />
       <ProductsShowcase />
       <About />
       <WhyUs />

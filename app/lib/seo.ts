@@ -131,6 +131,8 @@ export function serviceJsonLd(service: {
   path: string;
   serviceType: string;
   areaServed?: string[];
+  /** "organization" for engineering services; local business for repair. */
+  provider?: "organization" | "localbusiness";
 }): object {
   return {
     "@context": "https://schema.org",
@@ -139,7 +141,7 @@ export function serviceJsonLd(service: {
     serviceType: service.serviceType,
     description: service.description,
     url: absoluteUrl(service.path),
-    provider: { "@id": `${SITE_URL}/#localbusiness` },
+    provider: { "@id": `${SITE_URL}/#${service.provider ?? "localbusiness"}` },
     areaServed: (service.areaServed ?? ["India"]).map((name) => ({
       "@type": name === "India" ? "Country" : "City",
       name,

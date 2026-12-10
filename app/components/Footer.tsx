@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { LuFacebook, LuInstagram, LuLinkedin, LuTwitter } from "react-icons/lu";
 
 
 export default function Footer() {
@@ -13,7 +14,7 @@ export default function Footer() {
           <div className="ft-col">
             <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20 }}>
               <img src="/logo.jpg" alt="Sunce" style={{ width: 44, height: 44, borderRadius: 8 }} />
-              <div style={{ color: "#fff", fontWeight: 800, fontSize: "1.2rem", letterSpacing: "0.02em" }}>SUNCE</div>
+              <div style={{ color: "#fff", fontWeight: 400, fontSize: "1.0625rem", letterSpacing: "0.02em" }}>SUNCE</div>
             </div>
             <p className="ft-text">
               Sunce Renewable offers professional and tailored solutions designed to address your specific requirements. Our team of certified technicians is armed with the most advanced tools and expertise to manage a wide range of tasks.
@@ -40,9 +41,11 @@ export default function Footer() {
               <li><Link href="/management">Management</Link></li>
               <li><Link href="/career">Careers</Link></li>
               <li><Link href="/products">Products</Link></li>
+              <li><Link href="/services/solar-inverter">Solar Inverter</Link></li>
+              <li><Link href="/services/design-epc-pmc">Design, EPC & PMC</Link></li>
+              <li><Link href="/services/iot-scada">IoT & SCADA</Link></li>
               <li><Link href="/solar-inverter-repair">Solar Inverter Repair</Link></li>
               <li><Link href="/solar-inverter-repair/noida">Inverter Repair in Noida</Link></li>
-              <li><Link href="/services">All Services</Link></li>
               <li><Link href="/brands">Brands We Repair</Link></li>
               <li>
                 <Link href="/Brochure-Sunce-Product.pdf" target="_blank">
@@ -56,13 +59,13 @@ export default function Footer() {
           <div className="ft-col">
             <h4>Contact Us</h4>
             <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-              <div style={{ fontSize: "0.9rem", lineHeight: 1.6 }}>
+              <div style={{ fontSize: "0.8125rem", lineHeight: 1.6 }}>
                 B-203, Sector 63A, Noida Uttar Pradesh<br />India 201307
               </div>
-              <div style={{ fontSize: "0.9rem" }}>
+              <div style={{ fontSize: "0.8125rem" }}>
                 +91-9540263987, 9354299513
               </div>
-              <div style={{ fontSize: "0.9rem" }}>
+              <div style={{ fontSize: "0.8125rem" }}>
                 info@suncerenewable.com,<br />
                 ajeet.mishra@suncerenewable.com
               </div>
@@ -75,10 +78,10 @@ export default function Footer() {
             &copy; Copyright {new Date().getFullYear()} by Sunce Renewables Pvt. Ltd.
           </div>
           <div className="ft-socials">
-            <a href="#"><i className="fab fa-facebook-f"></i></a>
-            <a href="#"><i className="fab fa-twitter"></i></a>
-            <a href="#"><i className="fab fa-linkedin-in"></i></a>
-            <a href="#"><i className="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><LuFacebook size={17} /></a>
+            <a href="#" aria-label="Twitter"><LuTwitter size={17} /></a>
+            <a href="#" aria-label="LinkedIn"><LuLinkedin size={17} /></a>
+            <a href="#" aria-label="Instagram"><LuInstagram size={17} /></a>
           </div>
         </div>
       </footer>

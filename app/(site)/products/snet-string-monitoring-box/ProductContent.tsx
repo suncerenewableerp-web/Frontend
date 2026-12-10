@@ -32,23 +32,23 @@ export default function ProductPage() {
 
       {/* Hero */}
       <section style={{
-        minHeight: "40vh", background: "#1a1c23",
+        minHeight: "40vh", background: "var(--brand-deep)",
         display: "flex", alignItems: "center", justifyContent: "center",
-        padding: "120px 6vw 60px", textAlign: "center", position: "relative", overflow: "hidden",
+        padding: "104px var(--gutter) 40px", textAlign: "center", position: "relative", overflow: "hidden",
       }}>
         <div style={{ zIndex: 2 }}>
-          <h1 style={{ fontFamily: "'Outfit', sans-serif", fontSize: "clamp(2rem, 5vw, 3.5rem)", fontWeight: 800, color: "#fff", lineHeight: 1.1, margin: "0 0 10px" }}>
+          <h1 style={{ fontSize: "clamp(1.5rem, 2.2vw, 1.75rem)", fontWeight: 400, color: "#fff", lineHeight: 1.15, margin: "0 0 10px" }}>
             SNet String Monitoring Box
           </h1>
-          <div style={{ fontSize: "0.85rem", color: "rgba(255,255,255,0.6)", fontWeight: 500 }}>
+          <div style={{ fontSize: "0.8125rem", color: "rgba(255,255,255,0.6)", fontWeight: 400 }}>
             <a href="/" style={{ color: "inherit", textDecoration: "none" }}>Home</a> / SNet String Monitoring Box
           </div>
         </div>
       </section>
 
       {/* Content */}
-      <section style={{ padding: "96px 6vw", background: "#fff" }}>
-        <div style={{ maxWidth: 1100, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(350px, 1fr))", gap: 60, alignItems: "center" }}>
+      <section style={{ padding: "56px var(--gutter)", background: "#fff" }}>
+        <div style={{ maxWidth: 1440, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(350px, 1fr))", gap: 60, alignItems: "center" }}>
           
           <div className="rv prod-img-wrap">
             <div className="prod-img-arc" />
@@ -56,13 +56,13 @@ export default function ProductPage() {
           </div>
 
           <div className="rv">
-            <h2 style={{ fontSize: "1.8rem", fontWeight: 700, color: "var(--navy)", marginBottom: 12 }}>SNet String Monitoring Box</h2>
-            <p style={{ fontSize: "1rem", color: "#444", lineHeight: 1.7, marginBottom: 24 }}>
+            <h2 style={{ fontSize: "clamp(1.25rem, 1.7vw, 1.375rem)", fontWeight: 400, color: "var(--ink)", marginBottom: 12 }}>SNet String Monitoring Box</h2>
+            <p style={{ fontSize: "0.875rem", color: "var(--ink-2)", lineHeight: 1.7, marginBottom: 24 }}>
               We are the only Indian manufacturer to offer a String Monitoring Box with our own proprietary monitoring card featuring LoRa technology for data communication.
             </p>
             
             <div style={{ marginBottom: 32 }}>
-              <h3 style={{ fontSize: "1.1rem", fontWeight: 700, color: "var(--brown)", marginBottom: 16 }}>Key Benefits:</h3>
+              <h3 style={{ fontSize: "0.9375rem", fontWeight: 400, color: "var(--ink)", marginBottom: 16 }}>Key Benefits:</h3>
               <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: 12 }}>
                 {[
                   { t: "Maximize Energy Production", d: "Ensure each solar string is performing at its peak." },
@@ -71,10 +71,10 @@ export default function ProductPage() {
                   { t: "Remote Access", d: "Monitor your solar installation from anywhere." },
                   { t: "Proven Reliability", d: "Rely on a product designed by experts with deep industry knowledge." }
                 ].map((f, i) => (
-                  <li key={i} style={{ display: "flex", gap: 12, fontSize: "0.92rem", color: "#555" }}>
-                    <div style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--gold)", marginTop: 7, flexShrink: 0 }} />
+                  <li key={i} style={{ display: "flex", gap: 12, fontSize: "0.875rem", color: "var(--ink-2)" }}>
+                    <div style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--brand)", marginTop: 7, flexShrink: 0 }} />
                     <div>
-                      <strong style={{ color: "var(--brown)" }}>{f.t}:</strong> {f.d}
+                      <strong style={{ color: "var(--ink)" }}>{f.t}:</strong> {f.d}
                     </div>
                   </li>
                 ))}
@@ -82,7 +82,7 @@ export default function ProductPage() {
             </div>
 
             <div>
-              <h3 style={{ fontSize: "1.1rem", fontWeight: 700, color: "var(--brown)", marginBottom: 16 }}>Specifications:</h3>
+              <h3 style={{ fontSize: "0.9375rem", fontWeight: 400, color: "var(--ink)", marginBottom: 16 }}>Specifications:</h3>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
                 {[
                   { l: "Technology", v: "LoRa (Wireless)" },
@@ -92,8 +92,8 @@ export default function ProductPage() {
                   { l: "Certifications", v: "CE, ROHS, ISO" }
                 ].map((s, i) => (
                   <div key={i} style={{ padding: "10px 14px", background: "#f8f9fa", borderRadius: 8 }}>
-                    <div style={{ fontSize: "0.7rem", color: "#999", textTransform: "uppercase", fontWeight: 700 }}>{s.l}</div>
-                    <div style={{ fontSize: "0.9rem", color: "var(--navy)", fontWeight: 600 }}>{s.v}</div>
+                    <div style={{ fontSize: "0.6875rem", color: "var(--ink-3)", textTransform: "uppercase", fontWeight: 400 }}>{s.l}</div>
+                    <div style={{ fontSize: "0.8125rem", color: "var(--ink)", fontWeight: 400 }}>{s.v}</div>
                   </div>
                 ))}
               </div>

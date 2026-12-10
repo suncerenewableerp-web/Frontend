@@ -18,18 +18,18 @@ export default function NotFound() {
         alignItems: "center",
         justifyContent: "center",
         textAlign: "center",
-        padding: "40px 6vw",
-        background: "#1a1c23",
+        padding: "40px var(--gutter)",
+        background: "var(--brand-deep)",
         color: "#fff",
       }}
     >
       <p
         style={{
-          fontSize: "0.8rem",
-          fontWeight: 800,
+          fontSize: "0.75rem",
+          fontWeight: 400,
           letterSpacing: "0.2em",
           textTransform: "uppercase",
-          color: "#c9a45c",
+          color: "rgba(255,255,255,0.8)",
           marginBottom: 12,
         }}
       >
@@ -37,9 +37,8 @@ export default function NotFound() {
       </p>
       <h1
         style={{
-          fontFamily: "'Outfit', sans-serif",
-          fontSize: "clamp(2rem, 5vw, 3.2rem)",
-          fontWeight: 800,
+          fontSize: "clamp(1.25rem, 1.7vw, 1.375rem)",
+          fontWeight: 400,
           margin: "0 0 12px",
         }}
       >
@@ -60,8 +59,8 @@ export default function NotFound() {
               border: "1px solid rgba(255,255,255,0.2)",
               color: "#fff",
               textDecoration: "none",
-              fontWeight: 600,
-              fontSize: "0.9rem",
+              fontWeight: 400,
+              fontSize: "0.8125rem",
             }}
           >
             {l.label}

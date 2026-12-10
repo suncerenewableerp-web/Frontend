@@ -22,6 +22,8 @@ export type LandingPage = {
   /** schema.org Service.serviceType */
   serviceType: string;
   areaServed?: string[];
+  /** Social share image (path under /public). */
+  image?: string;
   highlights?: string[];
   sections: ContentSection[];
   faqs: Faq[];

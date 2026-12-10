@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { LuCircleCheck, LuFileDown, LuLightbulb, LuPuzzle, LuSparkles } from "react-icons/lu";
 
 
 const GLOBAL_CSS = `
@@ -20,16 +21,16 @@ const GLOBAL_CSS = `
     transform: translate(-50%, -50%);
     width: 150px; height: 150px;
     border-radius: 50%;
-    background: linear-gradient(135deg, var(--navy), #1a2d6d);
+    background: linear-gradient(135deg, var(--navy), var(--brand-dark));
     display: flex; align-items: center; justify-content: center;
     z-index: 2;
     box-shadow: 0 8px 32px rgba(35,62,153,0.25);
   }
   .values-center span {
     color: #fff;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.15rem;
-    font-weight: 700;
+    font-family: var(--font-site);
+    font-size: 1.125rem;
+    font-weight: 400;
     text-align: center;
     line-height: 1.3;
   }
@@ -39,9 +40,9 @@ const GLOBAL_CSS = `
     border-radius: 50%;
     border: 22px solid transparent;
     border-top-color: var(--navy);
-    border-right-color: var(--gold-warm);
-    border-bottom-color: #5a8fd4;
-    border-left-color: #7ab648;
+    border-right-color: var(--brand-line);
+    border-bottom-color: var(--navy);
+    border-left-color: var(--brand-line);
     animation: valuesRotate 20s linear infinite;
   }
   @keyframes valuesRotate {
@@ -64,9 +65,9 @@ const GLOBAL_CSS = `
     box-shadow: 0 4px 14px rgba(0,0,0,0.12);
   }
   .values-item-label {
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--brown);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    color: var(--ink);
     letter-spacing: 0.02em;
   }
 
@@ -76,9 +77,9 @@ const GLOBAL_CSS = `
     padding: 18px 32px;
     background: var(--navy);
     color: #fff;
-    font-family: 'Outfit', sans-serif;
-    font-size: 0.82rem;
-    font-weight: 600;
+    font-family: var(--font-site);
+    font-size: 0.8125rem;
+    font-weight: 400;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     text-decoration: none;
@@ -90,7 +91,7 @@ const GLOBAL_CSS = `
     gap: 10px;
   }
   .brochure-btn:hover {
-    background: #1a2d6d;
+    background: var(--brand-dark);
     transform: translateY(-4px) scale(1.03);
     box-shadow: 0 14px 36px rgba(35,62,153,0.35);
   }
@@ -100,13 +101,13 @@ const GLOBAL_CSS = `
     background: #fff;
     border-radius: 14px;
     overflow: hidden;
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-site);
     transition: transform 0.35s cubic-bezier(.22,1,.36,1), box-shadow 0.35s;
     cursor: default;
   }
   .value-card:hover {
     transform: translateY(-6px);
-    box-shadow: 0 20px 50px rgba(44,26,14,0.12);
+    box-shadow: 0 20px 50px rgba(20,27,52,0.12);
   }
   .value-card img {
     width: 100%; height: 200px; object-fit: cover; display: block;
@@ -124,7 +125,7 @@ const GLOBAL_CSS = `
     .our-why-grid { grid-template-columns: 1fr !important; }
     .values-circle-wrap { width: 280px; height: 280px; }
     .values-center { width: 120px; height: 120px; }
-    .values-center span { font-size: 0.95rem; }
+    .values-center span { font-size: 0.9375rem; }
     .brochure-grid { grid-template-columns: 1fr !important; }
     .core-values-grid { grid-template-columns: 1fr 1fr !important; }
   }
@@ -168,10 +169,10 @@ function useReveal() {
 
 function CompanyValuesCircle() {
   const items = [
-    { label: "Imagination", icon: "⭐", color: "var(--navy)", top: "-30px", left: "50%", transform: "translateX(-50%)" },
-    { label: "Innovation", icon: "🔧", color: "var(--gold-warm)", top: "50%", right: "-50px", transform: "translateY(-50%)" },
-    { label: "Implementation", icon: "👍", color: "#5a8fd4", bottom: "-30px", left: "50%", transform: "translateX(-50%)" },
-    { label: "Integration", icon: "🎯", color: "#7ab648", top: "50%", left: "-50px", transform: "translateY(-50%)" },
+    { label: "Imagination", icon: <LuSparkles size={22} />, color: "var(--brand)", top: "-30px", left: "50%", transform: "translateX(-50%)" },
+    { label: "Innovation", icon: <LuLightbulb size={22} />, color: "var(--brand)", top: "50%", right: "-50px", transform: "translateY(-50%)" },
+    { label: "Implementation", icon: <LuCircleCheck size={22} />, color: "var(--brand)", bottom: "-30px", left: "50%", transform: "translateX(-50%)" },
+    { label: "Integration", icon: <LuPuzzle size={22} />, color: "var(--brand)", top: "50%", left: "-50px", transform: "translateY(-50%)" },
   ];
 
   return (
@@ -215,10 +216,10 @@ export default function AboutPage() {
       <style dangerouslySetInnerHTML={{ __html: GLOBAL_CSS }} />
 
       {/* ====== Section 1: Why Sunce ====== */}
-      <section style={{ padding: "120px 6vw 80px", background: "#fff" }}>
+      <section style={{ padding: "104px var(--gutter) 48px", background: "#fff" }}>
         <div className="about-grid rv" style={{
           display: "grid", gridTemplateColumns: "1fr 1.1fr", gap: 60,
-          maxWidth: 1100, margin: "0 auto", alignItems: "center",
+          maxWidth: 1440, margin: "0 auto", alignItems: "center",
         }}>
           {/* Left: Image with blue bracket */}
           <div style={{ position: "relative" }}>
@@ -235,7 +236,7 @@ export default function AboutPage() {
             }} />
             <div style={{
               overflow: "hidden", borderRadius: 0,
-              boxShadow: "0 18px 55px rgba(44,26,14,0.12)",
+              boxShadow: "0 18px 55px rgba(20,27,52,0.12)",
             }}>
               <img
                 src="/about-meeting.png"
@@ -248,24 +249,23 @@ export default function AboutPage() {
           {/* Right: Content */}
           <div>
             <div style={{
-              fontSize: "0.78rem", fontWeight: 800, letterSpacing: "0.12em",
-              textTransform: "uppercase", color: "var(--navy)", marginBottom: 10,
+              fontSize: "0.75rem", fontWeight: 400, letterSpacing: "0.12em",
+              textTransform: "uppercase", color: "var(--ink)", marginBottom: 10,
             }}>
               GET TO KNOW US
             </div>
             <h1 style={{
-              fontFamily: "'Cormorant Garamond', serif",
-              fontSize: "clamp(2.2rem, 4vw, 3.2rem)", fontWeight: 700,
-              color: "var(--brown)", lineHeight: 1.12, margin: "0 0 28px",
+              fontSize: "clamp(1.25rem, 1.7vw, 1.375rem)", fontWeight: 400,
+              color: "var(--ink)", lineHeight: 1.15, margin: "0 0 28px",
             }}>
               Why Sunce?
             </h1>
-            <p style={{ fontSize: "0.98rem", color: "rgba(44,26,14,0.65)", lineHeight: 1.9, marginBottom: 20 }}>
+            <p style={{ fontSize: "0.875rem", color: "var(--ink-2)", lineHeight: 1.9, marginBottom: 20 }}>
               Sunce, was formed in 2016 by Three experienced Technocrats who knew there was a better way to develop products and grow businesses.{" "}
-              <strong style={{ color: "var(--brown)" }}>Our approach involves a &apos;market-pull&apos; orientation rather than &apos;technology-push&apos;.</strong>{" "}
+              <strong style={{ color: "var(--ink)" }}>Our approach involves a &apos;market-pull&apos; orientation rather than &apos;technology-push&apos;.</strong>{" "}
               By gathering deep market insight before building the technology solutions, we ensure there is both a customer and a market willingness to embrace the products and businesses we develop.
             </p>
-            <p style={{ fontSize: "0.98rem", color: "rgba(44,26,14,0.65)", lineHeight: 1.9 }}>
+            <p style={{ fontSize: "0.875rem", color: "var(--ink-2)", lineHeight: 1.9 }}>
               Our strong commercial mindset is a key aspect of Sunce&apos;s approach to build products and build businesses. It all starts with associating entrepreneurial thinkers who possess both technical expertise and business acumen.
             </p>
           </div>
@@ -274,7 +274,7 @@ export default function AboutPage() {
         {/* Brochure Buttons */}
         <div className="brochure-grid rv" style={{
           display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 16,
-          maxWidth: 1100, margin: "60px auto 0",
+          maxWidth: 1440, margin: "60px auto 0",
         }}>
           {[
             { href: "/Sunce-Profile.pdf", label: "Sunce Profile" },
@@ -291,7 +291,7 @@ export default function AboutPage() {
               onMouseEnter={(e) => {
                 e.currentTarget.style.transform = "translateY(-4px) scale(1.03)";
                 e.currentTarget.style.boxShadow = "0 14px 36px rgba(35,62,153,0.35)";
-                e.currentTarget.style.background = "#1a2d6d";
+                e.currentTarget.style.background = "var(--brand-dark)";
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.transform = "";
@@ -299,12 +299,7 @@ export default function AboutPage() {
                 e.currentTarget.style.background = "";
               }}
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                <polyline points="14 2 14 8 20 8" />
-                <line x1="12" y1="18" x2="12" y2="12" />
-                <polyline points="9 15 12 18 15 15" />
-              </svg>
+              <LuFileDown size={18} aria-hidden />
               {b.label}
             </a>
           ))}
@@ -312,43 +307,40 @@ export default function AboutPage() {
       </section>
 
       {/* ====== Section 2: Our Why + Company Values Circle ====== */}
-      <section style={{ padding: "96px 6vw", background: "var(--cream)" }}>
+      <section style={{ padding: "56px var(--gutter)", background: "var(--cream)" }}>
         <div className="our-why-grid rv" style={{
           display: "grid", gridTemplateColumns: "1fr 1fr", gap: 70,
-          maxWidth: 1100, margin: "0 auto", alignItems: "center",
+          maxWidth: 1440, margin: "0 auto", alignItems: "center",
         }}>
           {/* Left: Text content */}
           <div>
             <h2 style={{
-              fontFamily: "'Cormorant Garamond', serif",
-              fontSize: "clamp(1.6rem, 2.5vw, 2rem)", fontWeight: 700,
-              color: "var(--brown)", lineHeight: 1.2, marginBottom: 18,
+              fontSize: "clamp(1.25rem, 1.7vw, 1.375rem)", fontWeight: 400,
+              color: "var(--ink)", lineHeight: 1.2, marginBottom: 18,
             }}>
               Our Why
             </h2>
-            <p style={{ fontSize: "0.95rem", color: "rgba(44,26,14,0.62)", lineHeight: 1.85, marginBottom: 28 }}>
+            <p style={{ fontSize: "0.875rem", color: "var(--ink-2)", lineHeight: 1.85, marginBottom: 28 }}>
               We know the old saying &ldquo;do what you love and you&apos;ll never work a day in your life&rdquo; but we truly believe it and live it. Our firm with its team of consultants genuinely loves helping clients solve some of their toughest challenges. We L-O-V-E tackling businesses that need to re-imagine how they will compete in the future. We enjoy getting in the trenches with our clients to take on tough problems like improving culture, enhancing the customer experience or redesigning process.
             </p>
 
             <h2 style={{
-              fontFamily: "'Cormorant Garamond', serif",
-              fontSize: "clamp(1.4rem, 2.2vw, 1.8rem)", fontWeight: 700,
-              color: "var(--brown)", lineHeight: 1.2, marginBottom: 14,
+              fontSize: "clamp(1.25rem, 1.7vw, 1.375rem)", fontWeight: 400,
+              color: "var(--ink)", lineHeight: 1.2, marginBottom: 14,
             }}>
               What&apos;s it like working at Sunce?
             </h2>
-            <p style={{ fontSize: "0.95rem", color: "rgba(44,26,14,0.62)", lineHeight: 1.85, marginBottom: 28 }}>
+            <p style={{ fontSize: "0.875rem", color: "var(--ink-2)", lineHeight: 1.85, marginBottom: 28 }}>
               Our team is passionate about personal and professional development, this is why we made Capacity and Resource Building core to our business model. We believe everyone can become a stronger leader, just as important, we believe that teamwork makes the dream work. Building capabilities within our client&apos;s own team is how to create sustainable organizations.
             </p>
 
             <h2 style={{
-              fontFamily: "'Cormorant Garamond', serif",
-              fontSize: "clamp(1.4rem, 2.2vw, 1.8rem)", fontWeight: 700,
-              color: "var(--brown)", lineHeight: 1.2, marginBottom: 10,
+              fontSize: "clamp(1.25rem, 1.7vw, 1.375rem)", fontWeight: 400,
+              color: "var(--ink)", lineHeight: 1.2, marginBottom: 10,
             }}>
               Our Mission
             </h2>
-            <p style={{ fontSize: "0.95rem", color: "rgba(44,26,14,0.62)", lineHeight: 1.85 }}>
+            <p style={{ fontSize: "0.875rem", color: "var(--ink-2)", lineHeight: 1.85 }}>
               To be a responsible leader in providing clean energy solutions for sustaining the Earth
             </p>
           </div>
@@ -361,8 +353,8 @@ export default function AboutPage() {
       </section>
 
       {/* ====== Section 3: Core Values Cards ====== */}
-      <section style={{ padding: "96px 6vw", background: "var(--cream-dark)" }}>
-        <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+      <section style={{ padding: "56px var(--gutter)", background: "var(--cream-dark)" }}>
+        <div style={{ maxWidth: 1440, margin: "0 auto" }}>
           <div className="core-values-grid rv" style={{
             display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 24,
           }}>
@@ -372,12 +364,11 @@ export default function AboutPage() {
                   <img src={v.img} alt={v.title} />
                 </div>
                 <div className="value-card-body">
-                  <p style={{ fontSize: "0.84rem", color: "rgba(44,26,14,0.5)", lineHeight: 1.55, marginBottom: 8 }}>
+                  <p style={{ fontSize: "0.75rem", color: "var(--ink-3)", lineHeight: 1.55, marginBottom: 8 }}>
                     {v.subtitle}
                   </p>
                   <h3 style={{
-                    fontFamily: "'Cormorant Garamond', serif",
-                    fontSize: "1.35rem", fontWeight: 700, color: "var(--brown)",
+                    fontSize: "0.9375rem", fontWeight: 400, color: "var(--ink)",
                   }}>
                     {v.title}
                   </h3>

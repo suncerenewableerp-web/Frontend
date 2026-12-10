@@ -36,10 +36,10 @@ export default function PreFooterQuoteCTA() {
   };
 
   return (
-    <section style={{ padding: "44px 6vw 0" }}>
+    <section style={{ padding: "44px var(--gutter) 0" }}>
       <div
         style={{
-          maxWidth: 1120,
+          maxWidth: 1440,
           margin: "0 auto",
           background: "var(--navy)",
           borderRadius: 14,
@@ -55,12 +55,11 @@ export default function PreFooterQuoteCTA() {
           <div
             style={{
               color: "#fff",
-              fontWeight: 800,
-              fontSize: "clamp(1.05rem, 1.8vw, 1.25rem)",
+              fontWeight: 400,
+              fontSize: "0.9375rem",
               lineHeight: 1.25,
               maxWidth: 560,
-              fontFamily: "'Outfit', sans-serif",
-            }}
+              }}
           >
             Don&apos;t let a faulty solar inverter disrupt your savings. Contact us for fast, reliable
             repair services for solar inverters.
@@ -92,10 +91,9 @@ export default function PreFooterQuoteCTA() {
                 border: showError ? "2px solid rgba(255,179,179,0.9)" : "1.5px solid rgba(15,46,130,0.25)",
                 outline: "none",
                 background: "#fff",
-                color: "#0b1220",
-                fontSize: "0.88rem",
-                fontFamily: "'Outfit', sans-serif",
-              }}
+                color: "var(--ink)",
+                fontSize: "0.8125rem",
+                }}
             />
             {showError ? (
               <div style={{ marginTop: 6, fontSize: 12, color: "rgba(255,220,220,0.95)" }}>
@@ -112,15 +110,14 @@ export default function PreFooterQuoteCTA() {
               padding: "0 18px",
               borderRadius: 10,
               border: "none",
-              background: "#0f2e82",
+              background: "var(--brand-dark)",
               color: "#fff",
-              fontWeight: 800,
-              fontSize: "0.88rem",
+              fontWeight: 400,
+              fontSize: "0.8125rem",
               cursor: "pointer",
               boxShadow: "0 8px 20px rgba(0,0,0,0.18)",
               whiteSpace: "nowrap",
-              fontFamily: "'Outfit', sans-serif",
-            }}
+              }}
           >
             Get a Free Quote
           </button>

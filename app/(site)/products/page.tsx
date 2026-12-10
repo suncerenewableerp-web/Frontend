@@ -65,22 +65,21 @@ export default function ProductsPage() {
       <section
         style={{
           minHeight: "40vh",
-          background: "#1a1c23",
+          background: "var(--brand-deep)",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          padding: "120px 6vw 60px",
+          padding: "104px var(--gutter) 40px",
           textAlign: "center",
         }}
       >
         <div style={{ zIndex: 2 }}>
           <h1
             style={{
-              fontFamily: "'Outfit', sans-serif",
-              fontSize: "clamp(2rem, 5vw, 3.5rem)",
-              fontWeight: 800,
+              fontSize: "clamp(1.5rem, 2.2vw, 1.75rem)",
+              fontWeight: 400,
               color: "#fff",
-              lineHeight: 1.1,
+              lineHeight: 1.15,
               margin: "0 0 10px",
             }}
           >
@@ -99,9 +98,9 @@ export default function ProductsPage() {
           </p>
           <div
             style={{
-              fontSize: "0.85rem",
+              fontSize: "0.8125rem",
               color: "rgba(255,255,255,0.6)",
-              fontWeight: 500,
+              fontWeight: 400,
               marginTop: 14,
             }}
           >
@@ -113,10 +112,10 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      <section style={{ padding: "80px 6vw", background: "#faf9f7" }}>
+      <section style={{ padding: "48px var(--gutter)", background: "var(--brand-mist)" }}>
         <div
           style={{
-            maxWidth: 1100,
+            maxWidth: 1440,
             margin: "0 auto",
             display: "grid",
             gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
@@ -161,9 +160,9 @@ export default function ProductsPage() {
               <div style={{ padding: "20px 22px 26px" }}>
                 <h2
                   style={{
-                    fontSize: "1.15rem",
-                    fontWeight: 700,
-                    color: "var(--navy, #233999)",
+                    fontSize: "0.9375rem",
+                    fontWeight: 400,
+                    color: "var(--ink)",
                     margin: "0 0 8px",
                   }}
                 >
@@ -171,8 +170,8 @@ export default function ProductsPage() {
                 </h2>
                 <p
                   style={{
-                    fontSize: "0.9rem",
-                    color: "#666",
+                    fontSize: "0.8125rem",
+                    color: "var(--ink-3)",
                     lineHeight: 1.6,
                     margin: 0,
                   }}
