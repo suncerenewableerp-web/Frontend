@@ -61,8 +61,7 @@ export default function PreFooterQuoteCTA() {
               maxWidth: 560,
               }}
           >
-            Don&apos;t let a faulty solar inverter disrupt your savings. Contact us for fast, reliable
-            repair services for solar inverters.
+            Planning a solar plant, need an inverter repaired, or want real-time plant monitoring? Talk to our team for design, EPC &amp; PMC, inverter repair and IoT &amp; SCADA support.
           </div>
         </div>
 

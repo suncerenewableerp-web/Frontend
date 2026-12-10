@@ -8,11 +8,11 @@ import type { LandingPage } from "./types";
 export const CORE_SERVICES: LandingPage[] = [
   {
     slug: "solar-inverter",
-    name: "Solar Inverter",
+    name: "Solar Inverter Repair",
     title: "Solar Inverter Repair, AMC & O&M Services",
     description:
       "Solar inverter repair, PCB-level diagnostics, maintenance, AMC and O&M for on-grid, off-grid, hybrid, string and central inverters across India.",
-    h1: "Solar Inverter Services",
+    h1: "Solar Inverter Repair Services",
     kicker: "Repair · Maintenance & AMC · O&M",
     intro: [
       "A stopped inverter means zero generation, even when the solar panels are working perfectly. Sunce Renewables diagnoses the actual fault — down to the PCB and component level — and repairs it, instead of pushing you towards an expensive replacement.",
@@ -133,6 +133,11 @@ export const CORE_SERVICES: LandingPage[] = [
     ],
     serviceType: "Solar design engineering, EPC, project management consultancy and lender's independent engineering",
     areaServed: ["India", "Zambia"],
+    phones: ["+91-9540263987", "+91-9978973808"],
+    cta: {
+      title: "Planning a solar, substation or transmission project?",
+      text: "Talk to our engineering team about design, EPC, PMC or Lender's Independent Engineering for your project.",
+    },
     image: "/sunce1.jpeg",
     highlights: [
       "ISO 9001 Certified — Accredited quality management system",
@@ -172,6 +177,7 @@ export const CORE_SERVICES: LandingPage[] = [
       },
       {
         heading: "Solar Plant Design",
+        level: 3,
         bullets: [
           "Topographic survey & soil investigation review",
           "Module & inverter (string/central) selection advisory",
@@ -183,6 +189,7 @@ export const CORE_SERVICES: LandingPage[] = [
       },
       {
         heading: "Substation Design",
+        level: 3,
         bullets: [
           "220 kV / 400 kV AIS & GIS switchyard layout",
           "Transformer sizing & tap changer selection",
@@ -193,7 +200,8 @@ export const CORE_SERVICES: LandingPage[] = [
         ],
       },
       {
-        heading: "Design Engineering — Standards & Tools",
+        heading: "Standards & Tools",
+        level: 3,
         bullets: [
           "IEC 62109, IEC 61724, IS 1554, CEA regulations",
           "AutoCAD, ETAP, PVsyst, STAAD.Pro",
@@ -202,7 +210,8 @@ export const CORE_SERVICES: LandingPage[] = [
         ],
       },
       {
-        heading: "Design Engineering — Deliverables",
+        heading: "Deliverables",
+        level: 3,
         bullets: [
           "Complete DPR & feasibility report",
           "Construction-ready drawing package",
@@ -231,6 +240,7 @@ export const CORE_SERVICES: LandingPage[] = [
       },
       {
         heading: "Line Design",
+        level: 3,
         bullets: [
           "Route selection & alignment study",
           "Plan-profile drawing preparation",
@@ -242,6 +252,7 @@ export const CORE_SERVICES: LandingPage[] = [
       },
       {
         heading: "Tower & Foundation",
+        level: 3,
         bullets: [
           "Lattice self-supporting & guyed towers",
           "Monopole & tubular steel pole design",
@@ -252,7 +263,8 @@ export const CORE_SERVICES: LandingPage[] = [
         ],
       },
       {
-        heading: "Transmission Line — Standards & Tools",
+        heading: "Standards & Tools",
+        level: 3,
         bullets: [
           "IS 802, IS 5613, IEC 60826, CEA regulations",
           "PLS-CADD / PLSCADD for sag-tension",
@@ -261,7 +273,8 @@ export const CORE_SERVICES: LandingPage[] = [
         ],
       },
       {
-        heading: "Transmission Line — Deliverables",
+        heading: "Deliverables",
+        level: 3,
         bullets: [
           "Complete DPR with route justification",
           "Tower schedule & spotting drawings",
@@ -299,6 +312,7 @@ export const CORE_SERVICES: LandingPage[] = [
       },
       {
         heading: "Engineering & Design Scope",
+        level: 3,
         bullets: [
           "Solar plant layout, civil & structural design",
           "DC & AC electrical SLD, cable sizing (ETAP/AutoCAD)",
@@ -310,6 +324,7 @@ export const CORE_SERVICES: LandingPage[] = [
       },
       {
         heading: "Procurement & Supply Chain",
+        level: 3,
         bullets: [
           "Vendor qualification, RFQ, techno-commercial evaluation",
           "Module, inverter, MMS & BOS procurement",
@@ -320,6 +335,7 @@ export const CORE_SERVICES: LandingPage[] = [
       },
       {
         heading: "Construction Execution",
+        level: 3,
         bullets: [
           "Site grading, piling, fencing & access road construction",
           "MMS erection, module mounting & stringing",
@@ -329,7 +345,8 @@ export const CORE_SERVICES: LandingPage[] = [
         ],
       },
       {
-        heading: "EPC — Key Deliverables",
+        heading: "Key Deliverables",
+        level: 3,
         bullets: [
           "Complete DPR, construction drawings & BOQ",
           "Procurement schedules & vendor contracts",
@@ -346,15 +363,18 @@ export const CORE_SERVICES: LandingPage[] = [
         ],
       },
       {
-        heading: "LIE — Who We Serve",
+        heading: "Who We Serve",
+        level: 3,
         bullets: ["Banks & NBFCs", "Infrastructure Funds", "Development Finance Institutions", "Private Equity Investors", "Green Bond Issuers"],
       },
       {
-        heading: "LIE — Why Choose Sunce",
+        heading: "Why Choose Sunce",
+        level: 3,
         bullets: ["ISO 9001 certified", "3150 MW+ project exposure", "Independent & unbiased reporting", "On-ground site presence", "Timely milestone reporting"],
       },
       {
-        heading: "LIE — Scope Coverage",
+        heading: "Scope Coverage",
+        level: 3,
         bullets: ["Pre-financial close due diligence", "Financial term review", "Construction monitoring", "Commissioning certification"],
       },
       {
@@ -465,6 +485,10 @@ export const CORE_SERVICES: LandingPage[] = [
     ],
     serviceType: "Solar plant SCADA and IoT monitoring",
     areaServed: ["India"],
+    cta: {
+      title: "Want full visibility of your solar plant?",
+      text: "Tell us your plant size and inverter make — we will suggest the right SNet devices and SCADA setup for real-time monitoring.",
+    },
     image: "/sunce2.jpg",
     highlights: [
       "Inverter & string-level data",

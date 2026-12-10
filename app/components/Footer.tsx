@@ -41,7 +41,7 @@ export default function Footer() {
               <li><Link href="/management">Management</Link></li>
               <li><Link href="/career">Careers</Link></li>
               <li><Link href="/products">Products</Link></li>
-              <li><Link href="/services/solar-inverter">Solar Inverter</Link></li>
+              <li><Link href="/services/solar-inverter">Solar Inverter Repair</Link></li>
               <li><Link href="/services/design-epc-pmc">Design, EPC & PMC</Link></li>
               <li><Link href="/services/iot-scada">IoT & SCADA</Link></li>
               <li><Link href="/solar-inverter-repair">Solar Inverter Repair</Link></li>

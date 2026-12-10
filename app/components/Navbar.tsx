@@ -34,7 +34,7 @@ export default function Navbar({ onOpen }: { onOpen?: () => void }) {
   ];
 
   const services = [
-    { name: "Solar Inverter", href: "/services/solar-inverter" },
+    { name: "Solar Inverter Repair", href: "/services/solar-inverter" },
     { name: "Design, EPC & PMC", href: "/services/design-epc-pmc" },
     { name: "IoT & SCADA", href: "/services/iot-scada" },
   ];

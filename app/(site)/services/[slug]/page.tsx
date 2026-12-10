@@ -48,6 +48,8 @@ export default async function ServicePage({ params }: Props) {
       highlights={page.highlights}
       sections={page.sections}
       faqs={page.faqs}
+      phones={page.phones}
+      cta={page.cta}
       breadcrumbs={[
         { name: "Home", path: "/" },
         { name: "Services", path: "/services" },

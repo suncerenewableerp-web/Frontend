@@ -4,6 +4,8 @@ export type ContentSection = {
   heading: string;
   paragraphs?: string[];
   bullets?: string[];
+  /** 3 = sub-group of the previous section; consecutive sub-groups render side by side. */
+  level?: 2 | 3;
 };
 
 /** A keyword-targeted landing page (service, location or brand). */
@@ -22,6 +24,10 @@ export type LandingPage = {
   /** schema.org Service.serviceType */
   serviceType: string;
   areaServed?: string[];
+  /** Phone numbers for the call buttons (defaults to the site phone). */
+  phones?: string[];
+  /** Closing call-to-action box. */
+  cta?: { title: string; text: string };
   /** Social share image (path under /public). */
   image?: string;
   highlights?: string[];

@@ -166,7 +166,7 @@ function Hero() {
         }}
       >
         <div style={{ zIndex: 2 }}>
-          <p
+          <h1
             className="home-hero-title"
             style={{
               ...fade(0.22),
@@ -180,7 +180,7 @@ function Hero() {
             Repair. Engineer. Monitor.
             <br />
             Three Solar Services, One Expert Team.
-          </p>
+          </h1>
           <p
             className="home-hero-copy"
             style={{
@@ -295,7 +295,7 @@ function Hero() {
 }
 
 const HERO_SERVICES = [
-  { title: "Solar Inverter", sub: "Repair · AMC · O&M", href: "/services/solar-inverter" },
+  { title: "Solar Inverter Repair", sub: "AMC · O&M · PCB Repair", href: "/services/solar-inverter" },
   { title: "Design, EPC & PMC", sub: "Solar · Substation · TL", href: "/services/design-epc-pmc" },
   { title: "IoT & SCADA", sub: "Real-time monitoring", href: "/services/iot-scada" },
 ];
@@ -327,7 +327,7 @@ function CuttingEdgeIntro() {
           }}
         >
           From the first design drawing to years of reliable generation, Sunce
-          covers three service lines: <strong>Solar Inverter</strong>{" "}repair,
+          covers three service lines: <strong>Solar Inverter Repair</strong>,
           AMC and plant O&amp;M; <strong>Design, EPC &amp; PMC</strong>{" "}for solar
           plants, substations up to 400 kV and transmission lines up to 765 kV;
           and <strong>IoT &amp; SCADA</strong>{" "}monitoring with our own SNet
@@ -811,7 +811,7 @@ const SERVICES: Array<{
 }> = [
   {
     Icon: LuWrench,
-    title: "Solar Inverter",
+    title: "Solar Inverter Repair",
     sub: "Repair · Maintenance & AMC · O&M",
     desc: "Component-level repair for all major brands, preventive maintenance, AMCs and complete plant O&M — we restore inverters that others would replace.",
     img: "/design.png.webp",

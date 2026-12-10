@@ -65,7 +65,7 @@ export const ORG_JSON_LD = {
         "@type": "OfferCatalog",
         name: "Sunce Renewables Services",
         itemListElement: [
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Solar Inverter Services", url: `${SITE_URL}/services/solar-inverter` } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Solar Inverter Repair", url: `${SITE_URL}/services/solar-inverter` } },
           { "@type": "Offer", itemOffered: { "@type": "Service", name: "Design, EPC & PMC", url: `${SITE_URL}/services/design-epc-pmc` } },
           { "@type": "Offer", itemOffered: { "@type": "Service", name: "IoT & SCADA Monitoring", url: `${SITE_URL}/services/iot-scada` } },
         ],

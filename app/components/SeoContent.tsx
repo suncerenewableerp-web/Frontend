@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 const serviceAreas = [
-  { label: "Solar inverter services", href: "/services/solar-inverter" },
+  { label: "Solar inverter repair services", href: "/services/solar-inverter" },
   { label: "Design, EPC & PMC", href: "/services/design-epc-pmc" },
   { label: "IoT & SCADA monitoring", href: "/services/iot-scada" },
   { label: "Solar inverter repair in Noida", href: "/solar-inverter-repair/noida" },
@@ -17,7 +17,7 @@ export default function SeoContent() {
       <div className="seo-wrap">
         <div className="seo-kicker">Solar Energy Service Experts</div>
         <h2 id="solar-service-seo-title">
-          Solar Inverter Services, Design, EPC &amp; PMC and IoT &amp; SCADA Across India
+          Solar Inverter Repair, Design, EPC &amp; PMC and IoT &amp; SCADA Across India
         </h2>
         <div className="seo-grid">
           <div className="seo-copy">
