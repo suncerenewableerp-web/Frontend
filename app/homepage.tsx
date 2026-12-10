@@ -166,11 +166,6 @@ function Hero() {
         }}
       >
         <div style={{ zIndex: 2 }}>
-          <div style={fade(0.08)}>
-            <h1 className="slabel" style={{ margin: "0 0 12px" }}>
-              Solar Inverter Repair · Design, EPC &amp; PMC · IoT &amp; SCADA Services
-            </h1>
-          </div>
           <p
             className="home-hero-title"
             style={{
