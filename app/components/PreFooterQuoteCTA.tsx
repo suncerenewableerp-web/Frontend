@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
-import { WHATSAPP_NUMBER } from "./GlobalContact";
+import { useWhatsappNumber } from "./GlobalContact";
 
 function isValidEmail(email: string) {
   const v = email.trim();
@@ -13,6 +13,7 @@ function isValidEmail(email: string) {
 
 export default function PreFooterQuoteCTA({ inverter = false }: { inverter?: boolean }) {
   const pathname = usePathname() || "";
+  const waNumber = useWhatsappNumber();
   const [email, setEmail] = useState("");
   const [touched, setTouched] = useState(false);
 
@@ -32,7 +33,7 @@ export default function PreFooterQuoteCTA({ inverter = false }: { inverter?: boo
       (pathname ? `Page: ${pathname}\n` : "") +
       `\nPlease contact me with the next steps.`;
 
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank");
+    window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`, "_blank");
   };
 
   return (

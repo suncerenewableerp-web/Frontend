@@ -53,18 +53,18 @@ export default function CareerPage() {
       desc: "Design, configure, and maintain SCADA systems for solar plant monitoring. Experience with major inverter brands preferred.",
     },
     {
-      title: "Project Manager — Solar O&M",
+      title: "Project Manager — Solar Plant Maintenance",
       location: "NOIDA / Remote",
       type: "Full-Time",
       dept: "Project Management",
-      desc: "Lead end-to-end O&M projects for large-scale solar installations. PMP certification is a plus.",
+      desc: "Lead end-to-end maintenance projects for large-scale solar installations. PMP certification is a plus.",
     },
     {
       title: "Business Development Executive",
       location: "NOIDA",
       type: "Full-Time",
       dept: "Sales & Growth",
-      desc: "Drive growth by acquiring new solar plant O&M contracts and expanding service partnerships across India.",
+      desc: "Drive growth by acquiring new solar plant maintenance contracts and expanding service partnerships across India.",
     },
     {
       title: "PCB Repair Specialist",
@@ -135,6 +135,31 @@ export default function CareerPage() {
               Current Openings
             </h2>
           </div>
+
+          {/* Now hiring: PCB Repairing Engineer (poster) */}
+          <div className="rv career-hiring">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/careers/pcb-repairing-engineer-hiring.jpg"
+              alt="Sunce Renewables is hiring a PCB Repairing Engineer in Noida, 1 to 5 years experience"
+              className="career-hiring-img"
+            />
+            <div className="career-hiring-body">
+              <span className="career-hiring-tag">Now Hiring</span>
+              <h3>PCB Repairing Engineer</h3>
+              <p>
+                Hands-on technical work on solar inverter electronics at our Noida
+                workshop. Experience: 1 – 5 years. Salary: best in industry.
+              </p>
+              <div className="career-hiring-actions">
+                <a href="tel:+919220912094" className="btn-choco">Call +91 9220912094</a>
+                <a href="mailto:amit@suncerenewable.com?subject=Application%20-%20PCB%20Repairing%20Engineer" className="btn-dark">
+                  Email your CV
+                </a>
+              </div>
+            </div>
+          </div>
+
           <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
             {openings.map((o, i) => (
               <div key={i} className="rv" style={{

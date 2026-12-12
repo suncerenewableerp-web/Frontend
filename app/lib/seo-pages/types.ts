@@ -30,6 +30,10 @@ export type LandingPage = {
   cta?: { title: string; text: string };
   /** Social share image (path under /public). */
   image?: string;
+  /** Photos shown on the page (paths under /public). Missing files are skipped. */
+  gallery?: { src: string; alt: string; poster?: boolean }[];
+  /** WhatsApp link for this page (defaults to the site WhatsApp). */
+  whatsappHref?: string;
   highlights?: string[];
   sections: ContentSection[];
   faqs: Faq[];

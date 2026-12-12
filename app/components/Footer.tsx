@@ -2,10 +2,14 @@
 
 import React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { PROJECTS_PHONE_DISPLAY, isProjectServicePath } from "../lib/site";
 import { LuFacebook, LuInstagram, LuLinkedin, LuTwitter } from "react-icons/lu";
 
 
 export default function Footer() {
+  // The Design & PMC and EPC pages show only their own number.
+  const projectPage = isProjectServicePath(usePathname());
   return (
     <>
       <footer className="ft-wrap">
@@ -42,7 +46,8 @@ export default function Footer() {
               <li><Link href="/career">Careers</Link></li>
               <li><Link href="/products">Products</Link></li>
               <li><Link href="/services/solar-inverter">Solar Inverter Repair</Link></li>
-              <li><Link href="/services/design-epc-pmc">Design, EPC & PMC</Link></li>
+              <li><Link href="/services/design-pmc">Design & PMC</Link></li>
+              <li><Link href="/services/epc">EPC</Link></li>
               <li><Link href="/services/iot-scada">IoT & SCADA</Link></li>
               <li><Link href="/solar-inverter-repair">Solar Inverter Repair</Link></li>
               <li><Link href="/solar-inverter-repair/noida">Inverter Repair in Noida</Link></li>
@@ -63,7 +68,7 @@ export default function Footer() {
                 B-203, Sector 63A, Noida Uttar Pradesh<br />India 201307
               </div>
               <div style={{ fontSize: "0.8125rem" }}>
-                +91-9540263987, 9354299513
+                {projectPage ? PROJECTS_PHONE_DISPLAY : "+91-9540263987, 9354299513"}
               </div>
               <div style={{ fontSize: "0.8125rem" }}>
                 info@suncerenewable.com,<br />

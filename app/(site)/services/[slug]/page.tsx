@@ -13,6 +13,31 @@ const coreLinks = (exclude: string) => ({
 
 type Props = { params: Promise<{ slug: string }> };
 
+type Photo = { src: string; alt: string; fit?: "contain" };
+const poster = (file: string, alt: string): Photo => ({ src: `/services/${file}.jpg`, alt, fit: "contain" });
+
+/** One fixed image beside the H1 of each service page, different on every page. */
+const HERO_PHOTO: Record<string, Photo> = {
+  "solar-inverter": { src: "/findmoreaboutus.webp", alt: "Sunce technicians repairing a central solar inverter at the Noida workshop" },
+  "design-pmc": { src: "/sunce1.jpeg", alt: "Utility-scale ground-mounted solar plant" },
+  epc: { src: "/sunce4.jpg", alt: "Technicians installing rooftop solar modules" },
+  "iot-scada": { src: "/sunce2.jpg", alt: "Technician checking string inverters on site" },
+  "solar-inverter-maintenance-amc": poster("inverter-repair-workflow", "Faster, reliable solar inverter repair and maintenance support from Sunce"),
+  "solar-inverter-pcb-repair": { src: "/4.webp", alt: "Sunce technicians repairing solar inverter PCBs at the workshop" },
+  "on-grid-solar-inverter-repair": poster("inverter-multi-brand", "Multi-brand on-grid solar inverter repair support"),
+  "off-grid-solar-inverter-repair": poster("inverter-relay-repair", "Inverter relay fault diagnosis and relay circuit repair"),
+  "hybrid-solar-inverter-repair": poster("inverter-imported", "Component-level repair for imported and hybrid solar inverters"),
+  "string-and-central-inverter-repair": { src: "/design.png.webp", alt: "Central solar inverter cabinets on a rooftop plant", fit: "contain" },
+  "commercial-industrial-solar-inverter-repair": { src: "/about-meeting.png", alt: "Planning a service programme with a commercial solar plant owner" },
+  "solar-inverter-troubleshooting": poster("inverter-data-logging", "Inverter data logging issues — log error diagnosis and data system repair"),
+  "solar-inverter-testing-commissioning": poster("project-execution-oversight", "Testing and commissioning oversight on a solar project"),
+  "solar-inverter-replacement": poster("inverter-out-of-warranty", "Out-of-warranty solar inverter repair as an alternative to replacement"),
+  "solar-plant-operation-maintenance": { src: "/hero.webp", alt: "Ground-mounted solar plant kept in good condition" },
+  "solar-panel-repair": { src: "/sunce4.jpg", alt: "Technicians working on rooftop solar panels" },
+  "scada-solar-monitoring": { src: "/SNet String Monitoring Box.webp", alt: "SNet string monitoring box for solar plant SCADA", fit: "contain" },
+};
+const heroFor = (slug: string) => HERO_PHOTO[slug];
+
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -50,6 +75,9 @@ export default async function ServicePage({ params }: Props) {
       faqs={page.faqs}
       phones={page.phones}
       cta={page.cta}
+      heroImage={heroFor(page.slug)}
+      gallery={page.gallery}
+      whatsappHref={page.whatsappHref}
       breadcrumbs={[
         { name: "Home", path: "/" },
         { name: "Services", path: "/services" },

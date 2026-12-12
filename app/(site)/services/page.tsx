@@ -5,9 +5,9 @@ import { serviceUrl } from "../../lib/seo-pages/services";
 import { CORE_SERVICES } from "../../lib/seo-pages/core-services";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Our Services: Inverter, EPC & PMC, SCADA",
+  title: "Our Services: Inverter, Design & PMC, EPC, SCADA",
   description:
-    "Sunce Renewables services: solar inverter repair, AMC & O&M; solar and substation design, EPC & PMC; and IoT & SCADA plant monitoring.",
+    "Sunce Renewables services: solar inverter repair & AMC; solar and substation design & PMC; solar EPC; and IoT & SCADA plant monitoring.",
   path: "/services",
   keywords: [
     "solar inverter services",
@@ -25,7 +25,7 @@ export default function ServicesPage() {
     <HubPage
       kicker="What We Do"
       h1="Our Services"
-      intro="Three service lines, one expert partner — from inverter repair and plant O&M to design engineering, project management and real-time monitoring."
+      intro="Four service lines, one expert partner — from inverter repair and plant maintenance to design engineering, project management, EPC and real-time monitoring."
       breadcrumbs={[
         { name: "Home", path: "/" },
         { name: "Services", path: "/services" },

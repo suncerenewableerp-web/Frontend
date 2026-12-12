@@ -1,16 +1,25 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { PROJECTS_WHATSAPP_NUMBER, isProjectServicePath } from "../lib/site";
 import { FaWhatsapp } from "react-icons/fa";
 import { LuX } from "react-icons/lu";
 
 export const WHATSAPP_NUMBER = "916392189472";
+
+/** WhatsApp number for the current page: the Design & PMC and EPC pages use their own number. */
+export function useWhatsappNumber() {
+  const pathname = usePathname();
+  return isProjectServicePath(pathname) ? PROJECTS_WHATSAPP_NUMBER : WHATSAPP_NUMBER;
+}
 
 const WA_SVG = (size = 24, color = "white") => <FaWhatsapp size={size} color={color} aria-hidden />;
 
 type WAFormState = { name: string; phone: string; message: string };
 
 export function WAModal({ onClose }: { onClose: () => void }) {
+  const waNumber = useWhatsappNumber();
   const [form, setForm] = useState<WAFormState>({
     name: "",
     phone: "",
@@ -22,7 +31,7 @@ export function WAModal({ onClose }: { onClose: () => void }) {
   const handleSend = () => {
     const text = `Hello Sunce Renewables! 👋\n\n*Name:* ${form.name}\n*Phone:* ${form.phone}\n*Message:* ${form.message}`;
     window.open(
-      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`,
+      `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`,
       "_blank"
     );
     onClose();

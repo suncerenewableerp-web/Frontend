@@ -18,6 +18,12 @@ import { realpathSync } from "node:fs";
 }
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      // "Design, EPC & PMC" was split into two pages; keep old links and rankings.
+      { source: "/services/design-epc-pmc", destination: "/services/design-pmc", permanent: true },
+    ];
+  },
   webpack: (config, { dev }) => {
     if (dev) {
       // Polling avoids exhausting inotify watches on large local trees.

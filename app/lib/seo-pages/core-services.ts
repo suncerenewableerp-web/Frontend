@@ -1,22 +1,23 @@
 import type { LandingPage } from "./types";
+import { PROJECTS_PHONE, PROJECTS_PHONE_DISPLAY, PROJECTS_WHATSAPP_HREF } from "../site";
 
 /**
- * The three service lines shown in the Services menu and on /services.
- * Design, EPC & PMC content is taken from the Sunce company profile (R01);
+ * The four service lines shown in the Services menu and on /services.
+ * Design & PMC and EPC content is taken from the Sunce company profile (R01);
  * Solar Inverter and IoT & SCADA content is drawn from the existing site pages.
  */
 export const CORE_SERVICES: LandingPage[] = [
   {
     slug: "solar-inverter",
     name: "Solar Inverter Repair",
-    title: "Solar Inverter Repair, AMC & O&M Services",
+    title: "Solar Inverter Repair, AMC & Maintenance Services",
     description:
-      "Solar inverter repair, PCB-level diagnostics, maintenance, AMC and O&M for on-grid, off-grid, hybrid, string and central inverters across India.",
+      "Solar inverter repair, PCB-level diagnostics, preventive maintenance and AMC for on-grid, off-grid, hybrid, string and central inverters across India.",
     h1: "Solar Inverter Repair Services",
-    kicker: "Repair · Maintenance & AMC · O&M",
+    kicker: "Repair · Maintenance & AMC · PCB Repair",
     intro: [
       "A stopped inverter means zero generation, even when the solar panels are working perfectly. Sunce Renewables diagnoses the actual fault — down to the PCB and component level — and repairs it, instead of pushing you towards an expensive replacement.",
-      "From a single rooftop inverter to utility-scale central inverters, our workshop in Noida and field teams across India handle repair, preventive maintenance, annual maintenance contracts and complete plant O&M.",
+      "From a single rooftop inverter to utility-scale central inverters, our workshop in Noida and field teams across India handle repair, preventive maintenance, annual maintenance contracts and complete solar plant maintenance.",
     ],
     keywords: [
       "solar inverter services",
@@ -24,18 +25,27 @@ export const CORE_SERVICES: LandingPage[] = [
       "solar inverter maintenance",
       "solar inverter AMC",
       "solar inverter PCB repair",
-      "solar plant O&M",
+      "solar plant maintenance",
     ],
     serviceType: "Solar inverter repair and maintenance",
     areaServed: ["India"],
     image: "/design.png.webp",
+    gallery: [
+      { src: "/4.webp", alt: "Sunce technicians repairing solar inverter PCBs at the Noida workshop" },
+      { src: "/sunce2.jpg", alt: "Technician checking string inverters on site" },
+      { src: "/services/inverter-repair-workflow.jpg", alt: "Faster, reliable solar inverter repair workflow from Sunce", poster: true },
+      { src: "/services/inverter-multi-brand.jpg", alt: "Multi-brand solar inverter repair support under one roof", poster: true },
+      { src: "/services/inverter-imported.jpg", alt: "Component-level repair for imported solar inverters", poster: true },
+      { src: "/services/inverter-out-of-warranty.jpg", alt: "Out-of-warranty solar inverter repair support from Sunce", poster: true },
+      { src: "/services/inverter-relay-repair.jpg", alt: "Solar inverter auxiliary relay fault diagnosis and relay circuit repair", poster: true },
+    ],
     highlights: [
       "PCB & component-level repair",
       "On-grid, off-grid & hybrid",
       "String & central inverters",
       "Out-of-warranty inverters",
       "Maintenance & AMC",
-      "Plant O&M",
+      "Plant maintenance",
     ],
     sections: [
       {
@@ -104,19 +114,18 @@ export const CORE_SERVICES: LandingPage[] = [
     ],
   },
   {
-    slug: "design-epc-pmc",
-    name: "Design, EPC & PMC",
-    title: "Solar Design, EPC & PMC Services in India",
+    slug: "design-pmc",
+    name: "Design & PMC",
+    title: "Solar Design & PMC Services in India",
     description:
-      "Solar plant, substation (up to 400 kV) & transmission line (66–765 kV) design, EPC, PMC and Lender's Independent Engineering. ISO 9001, 3150 MW+ delivered.",
-    h1: "Solar Design, EPC & PMC Services",
+      "Solar plant, substation (up to 400 kV) & transmission line (66–765 kV) design, PMC and Lender's Independent Engineering. ISO 9001, 3150 MW+ delivered.",
+    h1: "Solar Design & PMC Services",
     kicker: "Imagination — Innovation — Integration — Implementation",
     intro: [
       "Established in 2016, Sunce Renewables Pvt. Ltd. is a leading service provider in India in the power industry, with combined management experience of more than 10 GW across all segments of power sector development.",
       "Sunce is ISO 9001 certified and serves project owners, EPC firms, lenders, and financial institutions across India and internationally.",
     ],
     keywords: [
-      "solar EPC company in India",
       "solar PMC services",
       "solar plant design company",
       "substation design engineering 220 kV 400 kV",
@@ -127,18 +136,23 @@ export const CORE_SERVICES: LandingPage[] = [
       "solar design engineering",
       "substation design engineering",
       "transmission line design engineering",
-      "solar EPC",
       "solar project management consultancy",
       "lender's independent engineering",
     ],
-    serviceType: "Solar design engineering, EPC, project management consultancy and lender's independent engineering",
+    serviceType: "Solar design engineering, project management consultancy and lender's independent engineering",
     areaServed: ["India", "Zambia"],
-    phones: ["+91-9540263987", "+91-9978973808"],
+    phones: [PROJECTS_PHONE],
+    whatsappHref: PROJECTS_WHATSAPP_HREF,
     cta: {
       title: "Planning a solar, substation or transmission project?",
-      text: "Talk to our engineering team about design, EPC, PMC or Lender's Independent Engineering for your project.",
+      text: "Talk to our engineering team about design, PMC or Lender's Independent Engineering for your project.",
     },
     image: "/sunce1.jpeg",
+    gallery: [
+      { src: "/services/project-execution-oversight.jpg", alt: "Project execution oversight — site supervision, quality checks and progress tracking", poster: true },
+      { src: "/sunce1.jpeg", alt: "Utility-scale solar plant designed and managed by Sunce Renewables" },
+      { src: "/about-meeting.png", alt: "Project planning and design review meeting" },
+    ],
     highlights: [
       "ISO 9001 Certified — Accredited quality management system",
       "3150 MW+ Delivered — Successfully implemented projects",
@@ -307,6 +321,154 @@ export const CORE_SERVICES: LandingPage[] = [
         ],
       },
       {
+        heading: "What is LIE?",
+        paragraphs: [
+          "Lender's Independent Engineering (LIE) is a specialized technical advisory service provided to banks, NBFCs, infrastructure funds, and other financial institutions financing solar power projects.",
+          "Sunce Renewable's LIE team acts as the independent technical eyes and ears of lenders — conducting due diligence, financial term reviews, and construction monitoring to protect lender interests throughout the loan lifecycle.",
+        ],
+      },
+      {
+        heading: "Who We Serve",
+        level: 3,
+        bullets: ["Banks & NBFCs", "Infrastructure Funds", "Development Finance Institutions", "Private Equity Investors", "Green Bond Issuers"],
+      },
+      {
+        heading: "Why Choose Sunce",
+        level: 3,
+        bullets: ["ISO 9001 certified", "3150 MW+ project exposure", "Independent & unbiased reporting", "On-ground site presence", "Timely milestone reporting"],
+      },
+      {
+        heading: "Scope Coverage",
+        level: 3,
+        bullets: ["Pre-financial close due diligence", "Financial term review", "Construction monitoring", "Commissioning certification"],
+      },
+      {
+        heading: "LIE Services — Key Deliverables",
+        paragraphs: [
+          "Sunce's LIE services protect lender interests by providing independent technical and financial term oversight across the project lifecycle.",
+        ],
+        bullets: [
+          "Technical Due Diligence — Pre-financial-close review of project design, equipment specs, EPC contracts, and energy yield assessments.",
+          "Construction Monitoring — Periodic site visits and progress reports verifying construction quality, schedule adherence, and contract compliance.",
+          "Contract & Procurement Review — Independent review of EPC, maintenance and supply contracts to identify technical risks and protect lender interests.",
+          "Financial Terms Review — Review of loan covenants, drawdown conditions, DSRA requirements, debt service ratios, and lender security package.",
+          "Energy Yield & Financial Model — Assessment of P50/P90 energy estimates, tariff assumptions, financial model inputs, and IRR/DSCR deviation analysis.",
+          "Commissioning Certification — Independent verification of testing and commissioning procedures before drawdown of final loan tranches.",
+        ],
+      },
+      {
+        heading: "Our Major Projects (Design, PMC & LIE)",
+        paragraphs: ["Projects executed / supported under our Design Engineering, PMC, and LIE service lines:"],
+        bullets: [
+          "Regency Power Infra Pvt. Ltd. — 320 MWp, Maharashtra — PMC",
+          "Madhav Solar Energy Ltd. — 164.4 MW / 82.2 MWp, India — PMC",
+          "AmpIN Energy — 500 MW, India — PMC",
+          "Aditya Birla — Juna Savar — 90 x 2 MW, India — PMC",
+          "Skymax Infra Power Ltd. — 75 MW / 95 MWp, India — PMC",
+          "Harshnil Powercon Pvt. Ltd. — 19 MW / 24.7 MWp, India — LIE",
+          "NTPC Bikaner (Substation) — 945 MW – 400 kV, Rajasthan — PMC",
+          "NTPC Barethi (Substation) — 630 MW – 400 kV, Madhya Pradesh — LIE",
+          "Centurian — 8 MW, Lusaka, Zambia — PMC",
+        ],
+      },
+      {
+        heading: "Leadership Team",
+        paragraphs: ["One Team. Diverse Expertise. Stronger Energy Solutions."],
+        bullets: [
+          "Ajeet Mishra, Founder & CEO — 16+ years of experience in solar, business development, design & engineering. Led 100MW+ rooftop and 1GW+ ground-mount solar projects.",
+          "Divy Tiwari, Founder & COO — 14+ years of experience in solar project execution and site management. Expertise in operations and large-scale project delivery.",
+          "Vedansh Shrivastava, Founder & CTO — 22+ years of experience in solar technology, plant maintenance and inverter engineering. Experienced in managing 500MW+ solar projects.",
+        ],
+      },
+      {
+        heading: "Our Happy Clients",
+        paragraphs: [
+          "Trusted by leading names across India's solar, energy, and infrastructure finance sector: Indian Oil, LMRC, NTPC, EESL, GAIL, Indian Railway, ONGC, Asahi India, Military Engineering Services, Walmart, Azure Power, Radiance Energy, Hero Future Energies, Fortum, Amplus Solar, AMP, Suryaday, Hellios, Mecamidi HPP, Oneindig, Belectric, Safety Controls & Devices, NGSL, Knight Frank, Tata Power, Voltas, LSI Financial Services, Sprng Energy, Regency Group, Harshnil Powercon, Madhav Solar Energy, Skymax Infrapower Limited, Power Grid, Jakson, AIS, CleanMax, Fourth Partner Energy, Hinduja Renewables, Candi Solar, Vikram Solar, BluPine Energy, Teqo by Mahindra and AmpIn Energy.",
+        ],
+      },
+      {
+        heading: "Sunce Presence",
+        paragraphs: [
+          "Jammu, Ludhiana, Chandigarh, Haridwar, NCR (Delhi), Jaipur, Allahabad, Varanasi, Tezpur, Dibrugarh, Kokrajhar, Gandhinagar, Mumbai, Nanded, Nagpur, Lara, Darlipali, Talcher, Kolkata, Hyderabad and Bengaluru. Make in India.",
+        ],
+      },
+      {
+        heading: "Contact",
+        paragraphs: [
+          "Sunce Renewables Private Ltd., D-98, Sector - 80, Noida (U.P.) - 201307",
+          `Phone: ${PROJECTS_PHONE_DISPLAY}`,
+          "Email: info@suncerenewable.com, vedansh@suncerenewable.com, ajeet@suncerenewable.com, divy@suncerenewable.com",
+          "Web: www.suncerenewable.com",
+          "Imagination — Innovation — Integration — Implementation. Proudly Indian. Noida, India.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What service lines does Sunce offer?",
+        a: "Solar & Substation Design Engineering, Transmission Line (TL) Design Engineering, Solar Project Management Consultancy (PMC), Engineering, Procurement & Construction (EPC), and Lender's Independent Engineering (LIE).",
+      },
+      {
+        q: "Who uses Sunce's LIE services?",
+        a: "Banks & NBFCs, infrastructure funds, development finance institutions, private equity investors and green bond issuers financing solar power projects.",
+      },
+      {
+        q: "What voltage levels do you design substations and transmission lines for?",
+        a: "We design 220 kV / 400 kV AIS & GIS substations and overhead transmission lines from 66 kV to 765 kV, as per IS 802 / IEC 60826 and CEA regulations.",
+      },
+      {
+        q: "At which stages of a solar project do you provide PMC?",
+        a: "Across all four phases: pre-planning, planning & development, implementation & construction, and operation & asset management, from site assessment to commissioning oversight and handover.",
+      },
+      {
+        q: "Which design tools and standards do you use?",
+        a: "AutoCAD, ETAP, PVsyst, STAAD.Pro, PLS-CADD and REVIT (BIM), with designs as per IEC 62109, IEC 61724, IS 1554, IS 802, IEC 60826, IEC 61850 and CEA regulations.",
+      },
+    ],
+  },
+  {
+    slug: "epc",
+    name: "EPC",
+    title: "Solar EPC Services in India — Rooftop to Utility Scale",
+    description:
+      "IS / IEC compliant solar EPC: engineering, procurement and construction for 1 MW rooftops to 500 MW+ ground-mount plants and substations. ISO 9001 certified.",
+    h1: "Solar EPC Services",
+    kicker: "Engineering · Procurement · Construction",
+    intro: [
+      "Sunce Renewables delivers solar projects end to end under one EPC contract — engineering and design, procurement and supply chain, and construction through to testing, commissioning and handover.",
+      "We are ISO 9001 certified and work to IS / IEC standards on rooftop, ground-mount and substation scopes, from 1 MW rooftops to 500 MW+ utility-scale projects across India.",
+    ],
+    keywords: [
+      "solar EPC company in India",
+      "solar EPC",
+      "solar EPC services",
+      "utility scale solar EPC",
+      "rooftop solar EPC",
+      "solar plant construction company",
+      "substation EPC",
+    ],
+    serviceType: "Solar engineering, procurement and construction (EPC)",
+    areaServed: ["India"],
+    phones: [PROJECTS_PHONE],
+    whatsappHref: PROJECTS_WHATSAPP_HREF,
+    cta: {
+      title: "Planning a solar plant?",
+      text: "Share your site, capacity and timeline — our EPC team will plan the scope, schedule and budget with you.",
+    },
+    image: "/sunce4.jpg",
+    gallery: [
+      { src: "/services/project-execution-oversight.jpg", alt: "Project execution oversight — site supervision, quality checks and progress tracking", poster: true },
+      { src: "/sunce4.jpg", alt: "Sunce technicians installing rooftop solar modules" },
+      { src: "/sunce1.jpeg", alt: "Ground-mounted utility-scale solar plant" },
+    ],
+    highlights: [
+      "ISO 9001 Certified — Accredited quality management system",
+      "1 MW to 500 MW+ — Rooftop and ground-mount projects",
+      "Substations up to 400 kV — Switchyard and evacuation scope",
+      "Single Contract — One team from design to commissioning",
+    ],
+    sections: [
+      {
         heading: "EPC — Scope & Capabilities",
         paragraphs: ["IS / IEC standard compliant EPC delivery for utility-scale solar plants — from 1 MW rooftops to 500 MW+ ground-mount projects."],
       },
@@ -352,116 +514,27 @@ export const CORE_SERVICES: LandingPage[] = [
           "Procurement schedules & vendor contracts",
           "Progress reports & milestone certificates",
           "SAT / PAT reports & commissioning certificates",
-          "As-built documentation & O&M handover package",
-        ],
-      },
-      {
-        heading: "What is LIE?",
-        paragraphs: [
-          "Lender's Independent Engineering (LIE) is a specialized technical advisory service provided to banks, NBFCs, infrastructure funds, and other financial institutions financing solar power projects.",
-          "Sunce Renewable's LIE team acts as the independent technical eyes and ears of lenders — conducting due diligence, financial term reviews, and construction monitoring to protect lender interests throughout the loan lifecycle.",
-        ],
-      },
-      {
-        heading: "Who We Serve",
-        level: 3,
-        bullets: ["Banks & NBFCs", "Infrastructure Funds", "Development Finance Institutions", "Private Equity Investors", "Green Bond Issuers"],
-      },
-      {
-        heading: "Why Choose Sunce",
-        level: 3,
-        bullets: ["ISO 9001 certified", "3150 MW+ project exposure", "Independent & unbiased reporting", "On-ground site presence", "Timely milestone reporting"],
-      },
-      {
-        heading: "Scope Coverage",
-        level: 3,
-        bullets: ["Pre-financial close due diligence", "Financial term review", "Construction monitoring", "Commissioning certification"],
-      },
-      {
-        heading: "LIE Services — Key Deliverables",
-        paragraphs: [
-          "Sunce's LIE services protect lender interests by providing independent technical and financial term oversight across the project lifecycle.",
-        ],
-        bullets: [
-          "Technical Due Diligence — Pre-financial-close review of project design, equipment specs, EPC contracts, and energy yield assessments.",
-          "Construction Monitoring — Periodic site visits and progress reports verifying construction quality, schedule adherence, and contract compliance.",
-          "Contract & Procurement Review — Independent review of EPC, O&M, and supply contracts to identify technical risks and protect lender interests.",
-          "Financial Terms Review — Review of loan covenants, drawdown conditions, DSRA requirements, debt service ratios, and lender security package.",
-          "Energy Yield & Financial Model — Assessment of P50/P90 energy estimates, tariff assumptions, financial model inputs, and IRR/DSCR deviation analysis.",
-          "Commissioning Certification — Independent verification of testing and commissioning procedures before drawdown of final loan tranches.",
-        ],
-      },
-      {
-        heading: "Our Major Projects (Design, PMC & LIE)",
-        paragraphs: ["Projects executed / supported under our Design Engineering, PMC, and LIE service lines:"],
-        bullets: [
-          "Regency Power Infra Pvt. Ltd. — 320 MWp, Maharashtra — PMC",
-          "Madhav Solar Energy Ltd. — 164.4 MW / 82.2 MWp, India — PMC",
-          "AmpIN Energy — 500 MW, India — PMC",
-          "Aditya Birla — Juna Savar — 90 x 2 MW, India — PMC",
-          "Skymax Infra Power Ltd. — 75 MW / 95 MWp, India — PMC",
-          "Harshnil Powercon Pvt. Ltd. — 19 MW / 24.7 MWp, India — LIE",
-          "NTPC Bikaner (Substation) — 945 MW – 400 kV, Rajasthan — PMC",
-          "NTPC Barethi (Substation) — 630 MW – 400 kV, Madhya Pradesh — LIE",
-          "Centurian — 8 MW, Lusaka, Zambia — PMC",
-        ],
-      },
-      {
-        heading: "Leadership Team",
-        paragraphs: ["One Team. Diverse Expertise. Stronger Energy Solutions."],
-        bullets: [
-          "Ajeet Mishra, Founder & CEO — 16+ years of experience in solar, business development, design & engineering. Led 100MW+ rooftop and 1GW+ ground-mount solar projects.",
-          "Divy Tiwari, Founder & COO — 14+ years of experience in solar project execution and site management. Expertise in operations and large-scale project delivery.",
-          "Vedansh Shrivastava, Founder & CTO — 22+ years of experience in solar technology, O&M and inverter engineering. Experienced in managing 500MW+ solar projects.",
-        ],
-      },
-      {
-        heading: "Our Happy Clients",
-        paragraphs: [
-          "Trusted by leading names across India's solar, energy, and infrastructure finance sector: Indian Oil, LMRC, NTPC, EESL, GAIL, Indian Railway, ONGC, Asahi India, Military Engineering Services, Walmart, Azure Power, Radiance Energy, Hero Future Energies, Fortum, Amplus Solar, AMP, Suryaday, Hellios, Mecamidi HPP, Oneindig, Belectric, Safety Controls & Devices, NGSL, Knight Frank, Tata Power, Voltas, LSI Financial Services, Sprng Energy, Regency Group, Harshnil Powercon, Madhav Solar Energy, Skymax Infrapower Limited, Power Grid, Jakson, AIS, CleanMax, Fourth Partner Energy, Hinduja Renewables, Candi Solar, Vikram Solar, BluPine Energy, Teqo by Mahindra and AmpIn Energy.",
-        ],
-      },
-      {
-        heading: "Sunce Presence",
-        paragraphs: [
-          "Jammu, Ludhiana, Chandigarh, Haridwar, NCR (Delhi), Jaipur, Allahabad, Varanasi, Tezpur, Dibrugarh, Kokrajhar, Gandhinagar, Mumbai, Nanded, Nagpur, Lara, Darlipali, Talcher, Kolkata, Hyderabad and Bengaluru. Make in India.",
+          "As-built documentation & plant handover package",
         ],
       },
       {
         heading: "Contact",
         paragraphs: [
           "Sunce Renewables Private Ltd., D-98, Sector - 80, Noida (U.P.) - 201307",
-          "Phone: 9540263987 | 9978973808",
-          "Email: info@suncerenewable.com, vedansh@suncerenewable.com, ajeet@suncerenewable.com, divy@suncerenewable.com",
+          `Phone: ${PROJECTS_PHONE_DISPLAY}`,
+          "Email: info@suncerenewable.com",
           "Web: www.suncerenewable.com",
-          "Imagination — Innovation — Integration — Implementation. Proudly Indian. Noida, India.",
         ],
       },
     ],
     faqs: [
       {
-        q: "What service lines does Sunce offer?",
-        a: "Solar & Substation Design Engineering, Transmission Line (TL) Design Engineering, Solar Project Management Consultancy (PMC), Engineering, Procurement & Construction (EPC), and Lender's Independent Engineering (LIE).",
-      },
-      {
-        q: "Who uses Sunce's LIE services?",
-        a: "Banks & NBFCs, infrastructure funds, development finance institutions, private equity investors and green bond issuers financing solar power projects.",
-      },
-      {
-        q: "What voltage levels do you design substations and transmission lines for?",
-        a: "We design 220 kV / 400 kV AIS & GIS substations and overhead transmission lines from 66 kV to 765 kV, as per IS 802 / IEC 60826 and CEA regulations.",
-      },
-      {
         q: "What does your EPC scope cover?",
-        a: "IS / IEC compliant EPC delivery for utility-scale solar plants, from 1 MW rooftops to 500 MW+ ground-mount projects: engineering & design, procurement & supply chain, construction execution, testing and commissioning, and O&M handover.",
+        a: "IS / IEC compliant EPC delivery for utility-scale solar plants, from 1 MW rooftops to 500 MW+ ground-mount projects: engineering & design, procurement & supply chain, construction execution, testing and commissioning and plant handover.",
       },
       {
-        q: "At which stages of a solar project do you provide PMC?",
-        a: "Across all four phases: pre-planning, planning & development, implementation & construction, and operation & asset management, from site assessment to commissioning oversight and handover.",
-      },
-      {
-        q: "Which design tools and standards do you use?",
-        a: "AutoCAD, ETAP, PVsyst, STAAD.Pro, PLS-CADD and REVIT (BIM), with designs as per IEC 62109, IEC 61724, IS 1554, IS 802, IEC 60826, IEC 61850 and CEA regulations.",
+        q: "Do you also design and manage projects without EPC?",
+        a: "Yes. Design engineering, project management consultancy (PMC) and Lender's Independent Engineering are available as separate services on our Design & PMC page.",
       },
     ],
   },
@@ -490,6 +563,11 @@ export const CORE_SERVICES: LandingPage[] = [
       text: "Tell us your plant size and inverter make — we will suggest the right SNet devices and SCADA setup for real-time monitoring.",
     },
     image: "/sunce2.jpg",
+    gallery: [
+      { src: "/SNet String Monitoring Box.webp", alt: "SNet string monitoring box for solar plant monitoring" },
+      { src: "/sunce2.jpg", alt: "Solar plant monitored with Sunce IoT and SCADA" },
+      { src: "/services/inverter-data-logging.jpg", alt: "Inverter data logging issues — log error diagnosis and data system repair", poster: true },
+    ],
     highlights: [
       "Inverter & string-level data",
       "Real-time alerts",
@@ -528,7 +606,7 @@ export const CORE_SERVICES: LandingPage[] = [
       {
         heading: "Monitoring-led maintenance",
         paragraphs: [
-          "Combined with our O&M teams, monitoring data turns maintenance from reactive to planned: faults are flagged automatically and field visits go straight to the string or inverter that needs attention.",
+          "Combined with our maintenance teams, monitoring data turns maintenance from reactive to planned: faults are flagged automatically and field visits go straight to the string or inverter that needs attention.",
         ],
       },
     ],

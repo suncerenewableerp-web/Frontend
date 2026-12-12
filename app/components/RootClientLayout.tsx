@@ -13,7 +13,7 @@ const EXCLUDED_PATHS = ["/dashboard", "/forgot-password", "/reset-password"];
 
 // Pages about solar inverter repair: these show the inverter-repair link
 // directory and quote copy; the rest of the site stays service-neutral.
-const NON_INVERTER_SERVICES = ["/services/design-epc-pmc", "/services/iot-scada"];
+const NON_INVERTER_SERVICES = ["/services/design-pmc", "/services/epc", "/services/iot-scada"];
 function isInverterPage(p: string) {
   return (
     p.startsWith("/solar-inverter-repair") ||

@@ -6,12 +6,12 @@ import ManagementContent from "./ManagementContent";
 export const metadata: Metadata = pageMetadata({
   title: "Management — Solar Industry Leadership Team",
   description:
-    "Meet the founding team of Sunce Renewables — solar industry leaders with decades of experience in design, engineering, project execution and O&M of MW-scale solar plants.",
+    "Meet the founding team of Sunce Renewables — solar industry leaders with decades of experience in design, engineering, project execution and maintenance of MW-scale solar plants.",
   path: "/management",
   keywords: [
     "solar company founders",
     "solar project execution experts India",
-    "solar O&M leadership",
+    "solar plant maintenance leadership",
   ],
   image: "/ajeet.webp",
   imageAlt: "Sunce Renewables leadership team",

@@ -6,7 +6,7 @@ import TermsConditionsContent from "./TermsConditionsContent";
 export const metadata: Metadata = pageMetadata({
   title: "Terms & Conditions",
   description:
-    "Terms and conditions governing the use of the Sunce Renewables website and our solar inverter service, AMC and O&M offerings.",
+    "Terms and conditions governing the use of the Sunce Renewables website and our solar inverter service, AMC and maintenance offerings.",
   path: "/terms-conditions",
 });
 

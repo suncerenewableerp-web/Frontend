@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { existsSync } from "node:fs";
+import path from "node:path";
 import JsonLd from "../JsonLd";
 import { breadcrumbJsonLd } from "../../lib/seo";
 import { PHONE, PHONE_HREF, WHATSAPP_HREF } from "../../lib/site";
@@ -24,7 +26,18 @@ type Props = {
   phones?: string[];
   /** Closing CTA box copy. */
   cta?: { title: string; text: string };
+  /** Photos shown under the intro; files missing from /public are skipped. */
+  gallery?: GalleryItem[];
+  /** WhatsApp link for the WhatsApp button (defaults to the site WhatsApp). */
+  whatsappHref?: string;
+  /** Photo shown beside the H1. When set, the page uses the photo layout (service pages). */
+  heroImage?: { src: string; alt: string; fit?: "contain" };
 };
+
+/** Keeps only photos whose file exists in /public, so a missing upload never shows a broken image. */
+type GalleryItem = { src: string; alt: string; poster?: boolean };
+const existingPhotos = (items: GalleryItem[] = []) =>
+  items.filter((g) => existsSync(path.join(process.cwd(), "public", g.src)));
 
 const slugify = (t: string) =>
   t.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -92,9 +105,39 @@ export default function LandingTemplate({
   showCta = true,
   phones,
   cta,
+  gallery,
+  whatsappHref = WHATSAPP_HREF,
+  heroImage,
 }: Props) {
   const callNumbers = phones && phones.length > 0 ? phones : [PHONE];
+  const available = existingPhotos(gallery);
+  const heroPhoto = heroImage && existingPhotos([heroImage]).length ? heroImage : undefined;
+  const split = Boolean(heroPhoto);
+  const bodyIntro = split ? intro.slice(1) : intro;
   const blocks = toBlocks(sections);
+
+  // Pair the remaining photos with text sections (alternating sides). Sections whose
+  // bullets render as cards keep the full width, so they are skipped.
+  const sectionPhotos = available.filter((g) => !g.poster && g.src !== heroPhoto?.src);
+  const posters = available.filter((g) => g.poster && g.src !== heroPhoto?.src);
+
+  const photoFor = new Map<string, { photo: GalleryItem; reverse: boolean }>();
+  {
+    let next = 0;
+    let gap = 0;
+    for (const b of blocks) {
+      if (next >= sectionPhotos.length) break;
+      if (b.kind !== "section") continue;
+      const cards = !!b.section.bullets && b.section.bullets.every((x) => splitItem(x));
+      if (cards || gap > 0) {
+        gap = Math.max(0, gap - 1);
+        continue;
+      }
+      photoFor.set(b.section.heading, { photo: sectionPhotos[next], reverse: next % 2 === 1 });
+      next += 1;
+      gap = 1; // leave at least one plain section between photo sections
+    }
+  }
   const toc = sections.filter((s) => s.level !== 3);
   const showToc = toc.length >= 6;
   return (
@@ -104,8 +147,9 @@ export default function LandingTemplate({
         <JsonLd key={i} data={data} />
       ))}
 
-      <section className="lp-hero">
+      <section className={split ? "lp-hero lp-hero-split" : "lp-hero"}>
         <div className="lp-hero-inner">
+          <div className="lp-hero-copy">
           <nav className="lp-crumbs" aria-label="Breadcrumb">
             {breadcrumbs.map((c, i) => (
               <span key={c.path}>
@@ -121,6 +165,7 @@ export default function LandingTemplate({
           <div className="lp-kicker">{kicker}</div>
           <h1>{h1}</h1>
           {meta && <div className="lp-meta">{meta}</div>}
+          {split && intro[0] && <p className="lp-hero-lead">{intro[0]}</p>}
           {showCta && (
             <div className="lp-actions">
               {callNumbers.map((p, i) => (
@@ -128,9 +173,21 @@ export default function LandingTemplate({
                   Call {p}
                 </a>
               ))}
-              <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className="lp-btn lp-btn-ghost">
+              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="lp-btn lp-btn-ghost">
                 WhatsApp Us
               </a>
+            </div>
+          )}
+          </div>
+          {heroPhoto && (
+            <div className={`lp-hero-media${heroPhoto.fit === "contain" ? " is-contain" : ""}`}>
+              {heroPhoto.fit === "contain" && (
+                // Blurred copy fills the frame behind an image shown whole (posters, product shots).
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={heroPhoto.src} alt="" aria-hidden="true" className="lp-hero-bg" />
+              )}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={heroPhoto.src} alt={heroPhoto.alt} className="lp-hero-img" fetchPriority="high" />
             </div>
           )}
         </div>
@@ -138,13 +195,15 @@ export default function LandingTemplate({
 
       <div className="lp-body">
         <article className="lp-main">
-          <div className="lp-intro">
-            {intro.map((p, i) => (
-              <p key={i} className={i === 0 ? "lp-lead" : undefined}>
-                {p}
-              </p>
-            ))}
-          </div>
+          {bodyIntro.length > 0 && (
+            <div className="lp-intro">
+              {bodyIntro.map((p, i) => (
+                <p key={i} className={i === 0 ? "lp-lead" : undefined}>
+                  {p}
+                </p>
+              ))}
+            </div>
+          )}
 
           {highlights && highlights.length > 0 && (
             highlights.every((h) => splitItem(h)) ? (
@@ -170,13 +229,33 @@ export default function LandingTemplate({
 
           {blocks.map((b) =>
             b.kind === "section" ? (
-              <section key={b.section.heading} id={slugify(b.section.heading)} className="lp-section">
-                <h2>{b.section.heading}</h2>
-                {b.section.paragraphs?.map((p, i) => (
-                  <p key={i}>{p}</p>
-                ))}
-                {b.section.bullets && <Bullets items={b.section.bullets} />}
-              </section>
+              photoFor.has(b.section.heading) ? (
+                <section
+                  key={b.section.heading}
+                  id={slugify(b.section.heading)}
+                  className={`lp-section lp-split${photoFor.get(b.section.heading)!.reverse ? " lp-split-rev" : ""}`}
+                >
+                  <div className="lp-split-text">
+                    <h2>{b.section.heading}</h2>
+                    {b.section.paragraphs?.map((p, i) => (
+                      <p key={i}>{p}</p>
+                    ))}
+                    {b.section.bullets && <Bullets items={b.section.bullets} />}
+                  </div>
+                  <figure className="lp-split-media">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={photoFor.get(b.section.heading)!.photo.src} alt={photoFor.get(b.section.heading)!.photo.alt} loading="lazy" />
+                  </figure>
+                </section>
+              ) : (
+                <section key={b.section.heading} id={slugify(b.section.heading)} className="lp-section">
+                  <h2>{b.section.heading}</h2>
+                  {b.section.paragraphs?.map((p, i) => (
+                    <p key={i}>{p}</p>
+                  ))}
+                  {b.section.bullets && <Bullets items={b.section.bullets} />}
+                </section>
+              )
             ) : (
               <div key={b.sections[0].heading} className="lp-subgrid">
                 {b.sections.map((s) => (
@@ -190,6 +269,20 @@ export default function LandingTemplate({
                 ))}
               </div>
             )
+          )}
+
+          {posters.length > 0 && (
+            <section className="lp-section lp-posters-wrap" aria-label="Service highlights">
+              <h2>Service highlights</h2>
+              <div className="lp-posters">
+                {posters.map((g) => (
+                  <figure key={g.src} className="lp-poster">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={g.src} alt={g.alt} loading="lazy" />
+                  </figure>
+                ))}
+              </div>
+            </section>
           )}
 
           {faqs && faqs.length > 0 && (

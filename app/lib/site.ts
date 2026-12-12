@@ -14,6 +14,15 @@ export const PHONE_HREF = "tel:+919540263987";
 export const WHATSAPP_HREF = "https://wa.me/916392189472";
 export const EMAIL = "info@suncerenewable.com";
 
+// The Design & PMC and EPC pages show only this number (calls and WhatsApp).
+export const PROJECTS_PHONE = "+91-8800432445";
+export const PROJECTS_PHONE_DISPLAY = "+91 8800432445";
+export const PROJECTS_WHATSAPP_NUMBER = "918800432445";
+export const PROJECTS_WHATSAPP_HREF = `https://wa.me/${PROJECTS_WHATSAPP_NUMBER}`;
+export const PROJECT_SERVICE_PATHS = ["/services/design-pmc", "/services/epc"];
+export const isProjectServicePath = (path?: string | null) =>
+  !!path && PROJECT_SERVICE_PATHS.some((p) => path === p || path.startsWith(`${p}/`));
+
 export const ADDRESS = {
   "@type": "PostalAddress",
   streetAddress: "B-203, Sector 63A",
@@ -48,7 +57,7 @@ export const ORG_JSON_LD = {
       foundingDate: "2017",
       email: EMAIL,
       description:
-        "Sunce Renewables is an ISO 9001 certified, Noida based solar energy company with three service lines: solar inverter repair, AMC and O&M; solar, substation and transmission line design with EPC, PMC and Lender's Independent Engineering; and IoT & SCADA plant monitoring across India.",
+        "Sunce Renewables is an ISO 9001 certified, Noida based solar energy company with four service lines: solar inverter repair and AMC; solar, substation and transmission line design with PMC and Lender's Independent Engineering; solar EPC; and IoT & SCADA plant monitoring across India.",
       knowsAbout: [
         "Solar inverter repair",
         "Solar plant operation and maintenance",
@@ -66,7 +75,8 @@ export const ORG_JSON_LD = {
         name: "Sunce Renewables Services",
         itemListElement: [
           { "@type": "Offer", itemOffered: { "@type": "Service", name: "Solar Inverter Repair", url: `${SITE_URL}/services/solar-inverter` } },
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Design, EPC & PMC", url: `${SITE_URL}/services/design-epc-pmc` } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Design & PMC", url: `${SITE_URL}/services/design-pmc` } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Solar EPC", url: `${SITE_URL}/services/epc` } },
           { "@type": "Offer", itemOffered: { "@type": "Service", name: "IoT & SCADA Monitoring", url: `${SITE_URL}/services/iot-scada` } },
         ],
       },
@@ -95,7 +105,7 @@ export const ORG_JSON_LD = {
       url: SITE_URL,
       name: SITE_NAME,
       description:
-        "Solar inverter services, solar & substation design, EPC & PMC, IoT & SCADA monitoring and SNet monitoring products in Noida and across India.",
+        "Solar inverter services, solar & substation design & PMC, solar EPC, IoT & SCADA monitoring and SNet monitoring products in Noida and across India.",
       publisher: { "@id": `${SITE_URL}/#organization` },
       inLanguage: "en-IN",
     },

@@ -35,7 +35,8 @@ export default function Navbar({ onOpen }: { onOpen?: () => void }) {
 
   const services = [
     { name: "Solar Inverter Repair", href: "/services/solar-inverter" },
-    { name: "Design, EPC & PMC", href: "/services/design-epc-pmc" },
+    { name: "Design & PMC", href: "/services/design-pmc" },
+    { name: "EPC", href: "/services/epc" },
     { name: "IoT & SCADA", href: "/services/iot-scada" },
   ];
 
@@ -54,14 +55,10 @@ export default function Navbar({ onOpen }: { onOpen?: () => void }) {
           alignItems: "center",
           justifyContent: "space-between",
           padding: "0 var(--gutter)",
-          background: scrolled
-            ? "rgba(246,248,253,0.94)"
-            : "rgba(246,248,253,0.8)",
-          backdropFilter: "blur(18px)",
-          borderBottom: `1px solid ${
-            scrolled ? "rgba(20,27,52,0.12)" : "transparent"
-          }`,
-          transition: "border-color 0.4s,background 0.4s",
+          background: "#ffffff",
+          borderBottom: "1px solid rgba(20,27,52,0.08)",
+          boxShadow: scrolled ? "0 6px 20px rgba(15,23,42,0.08)" : "none",
+          transition: "box-shadow 0.3s",
         }}
       >
         <Link href="/" className="nv-brand" style={{ display: "flex", alignItems: "center", gap: 11, textDecoration: "none" }}>
