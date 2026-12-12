@@ -37,7 +37,7 @@ export default function PreFooterQuoteCTA({ inverter = false }: { inverter?: boo
   };
 
   return (
-    <section style={{ padding: "44px var(--gutter) 0" }}>
+    <section style={{ padding: "44px var(--gutter) 56px" }}>
       <div
         style={{
           maxWidth: 1440,
@@ -49,6 +49,7 @@ export default function PreFooterQuoteCTA({ inverter = false }: { inverter?: boo
           alignItems: "center",
           justifyContent: "space-between",
           gap: 18,
+          flexWrap: "wrap",
           boxShadow: "0 18px 45px rgba(35,62,153,0.22)",
         }}
       >
@@ -64,7 +65,7 @@ export default function PreFooterQuoteCTA({ inverter = false }: { inverter?: boo
           >
             {inverter
               ? "Don't let a faulty solar inverter disrupt your savings. Contact us for fast, reliable repair services for solar inverters."
-              : "Planning a solar plant, need an inverter repaired, or want real-time plant monitoring? Talk to our team for design, EPC & PMC, inverter repair and IoT & SCADA support."}
+              : "Planning a solar plant, need an inverter repaired, or want real-time plant monitoring? Talk to our team for inverter repair, Design & PMC, EPC and IoT & SCADA support."}
           </div>
         </div>
 
@@ -75,9 +76,10 @@ export default function PreFooterQuoteCTA({ inverter = false }: { inverter?: boo
             gap: 12,
             flexWrap: "wrap",
             justifyContent: "flex-end",
+            flex: "0 1 520px",
           }}
         >
-          <div style={{ minWidth: 240, flex: "0 1 320px" }}>
+          <div style={{ minWidth: 220, flex: "1 1 260px" }}>
             <input
               value={email}
               onChange={(e) => setEmail(e.target.value)}

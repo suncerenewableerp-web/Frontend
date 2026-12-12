@@ -25,15 +25,15 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* Quick Links */}
+          {/* Company */}
           <div className="ft-col">
-            <h4>Quick Links</h4>
+            <h4>Company</h4>
             <ul className="ft-links">
               <li><Link href="/">Home</Link></li>
-              <li><Link href="/about">About</Link></li>
+              <li><Link href="/about">About Us</Link></li>
+              <li><Link href="/management">Management</Link></li>
+              <li><Link href="/career">Careers</Link></li>
               <li><Link href="/blog">Blog</Link></li>
-              <li><Link href="/terms-conditions">Terms & Conditions</Link></li>
-              <li><Link href="/privacy-policy">Privacy Policy</Link></li>
               <li><Link href="/contact">Contact</Link></li>
             </ul>
           </div>
@@ -42,21 +42,24 @@ export default function Footer() {
           <div className="ft-col">
             <h4>Services</h4>
             <ul className="ft-links">
-              <li><Link href="/management">Management</Link></li>
-              <li><Link href="/career">Careers</Link></li>
-              <li><Link href="/products">Products</Link></li>
               <li><Link href="/services/solar-inverter">Solar Inverter Repair</Link></li>
               <li><Link href="/services/design-pmc">Design & PMC</Link></li>
-              <li><Link href="/services/epc">EPC</Link></li>
-              <li><Link href="/services/iot-scada">IoT & SCADA</Link></li>
-              <li><Link href="/solar-inverter-repair">Solar Inverter Repair</Link></li>
+              <li><Link href="/services/epc">Solar EPC</Link></li>
+              <li><Link href="/services/iot-scada">IoT & SCADA Monitoring</Link></li>
+              <li><Link href="/solar-inverter-repair">Repair Locations</Link></li>
               <li><Link href="/solar-inverter-repair/noida">Inverter Repair in Noida</Link></li>
+            </ul>
+          </div>
+
+          {/* Resources */}
+          <div className="ft-col">
+            <h4>Resources</h4>
+            <ul className="ft-links">
+              <li><Link href="/products">Products</Link></li>
               <li><Link href="/brands">Brands We Repair</Link></li>
-              <li>
-                <Link href="/Brochure-Sunce-Product.pdf" target="_blank">
-                  Brochure
-                </Link>
-              </li>
+              <li><Link href="/Brochure-Sunce-Product.pdf" target="_blank">Brochure</Link></li>
+              <li><Link href="/terms-conditions">Terms & Conditions</Link></li>
+              <li><Link href="/privacy-policy">Privacy Policy</Link></li>
             </ul>
           </div>
 

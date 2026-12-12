@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useModal } from "./components/ModalContext";
+import { useWhatsappNumber } from "./components/GlobalContact";
 import Link from "next/link";
 import type { IconType } from "react-icons";
 import {
@@ -9,6 +10,13 @@ import {
   LuArrowUpRight,
   LuCalendar,
   LuCheck,
+  LuFactory,
+  LuHouse,
+  LuLandmark,
+  LuGauge,
+  LuMail,
+  LuSend,
+  LuUtilityPole,
   LuChartBar,
   LuChartColumn,
   LuGlobe,
@@ -68,6 +76,93 @@ const GLOBAL_CSS = `
   .circle-btn { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border-mid); background: #fff; color: var(--ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.25s; }
 
   /* product cards */
+  .px { border: 1px solid var(--border-site); border-radius: 16px; overflow: hidden; background: #fff; }
+  .px-tabs { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--border-site); }
+  .px-tab { display: flex; align-items: center; gap: 10px; padding: 16px 22px; background: #fff; border: none; border-right: 1px solid var(--border-site); font: inherit; font-size: 0.875rem; font-weight: 600; color: var(--ink); text-align: left; cursor: pointer; position: relative; transition: background 0.25s; }
+  .px-tab:last-child { border-right: none; }
+  .px-tab::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--brand); transform: scaleX(0); transform-origin: left; transition: transform 0.4s cubic-bezier(.22,1,.36,1); }
+  .px-tab:hover, .px-tab.is-active { background: var(--brand-mist); }
+  .px-tab.is-active::after { transform: scaleX(1); }
+  .px-tab-no { font-size: 0.6875rem; font-weight: 600; color: var(--ink-2); letter-spacing: 0.06em; }
+  .px-panels { display: grid; }
+  .px-panel { grid-area: 1 / 1; display: grid; grid-template-columns: 1.1fr 1fr; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s 0.35s; }
+  .px-panel.is-active { opacity: 1; visibility: visible; transform: none; transition: opacity 0.45s ease 0.05s, transform 0.45s ease 0.05s, visibility 0s; }
+  .px-info { padding: 36px 40px; display: flex; flex-direction: column; }
+  .px-tag { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 8px; }
+  .px-title { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); margin: 0 0 12px; }
+  .px-desc { font-size: 0.875rem; line-height: 1.7; color: var(--ink-2); margin: 0 0 18px; max-width: 520px; }
+  .px-specs { list-style: none; margin: 0 0 26px; padding: 16px 0 0; border-top: 1px solid var(--border-site); display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; }
+  .px-specs li { display: flex; align-items: flex-start; gap: 8px; font-size: 0.8125rem; line-height: 1.5; color: var(--ink); }
+  .px-specs svg { flex-shrink: 0; margin-top: 2px; color: var(--brand); }
+  .px-actions { margin-top: auto; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .px-enquire { padding: 12px 20px; border-radius: 10px; border: 1.5px solid var(--border-mid); background: #fff; font: inherit; font-size: 0.875rem; font-weight: 600; color: var(--ink); cursor: pointer; transition: border-color 0.25s, background 0.25s; }
+  .px-enquire:hover { border-color: var(--brand); background: var(--brand-mist); }
+  .px-media { background: var(--brand-soft); display: flex; align-items: center; justify-content: center; padding: 36px; min-height: 340px; border-left: 1px solid var(--border-site); }
+  .px-media img { max-width: 100%; max-height: 280px; object-fit: contain; display: block; }
+  .px-panel.is-active .px-media img { animation: pxIn 0.6s cubic-bezier(.22,1,.36,1); }
+  @keyframes pxIn { from { opacity: 0; transform: translateY(14px) scale(0.97); } to { opacity: 1; transform: none; } }
+  .seg-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--border-site); border-left: 1px solid var(--border-site); }
+  .seg { position: relative; display: block; padding: 28px 28px 26px; border-right: 1px solid var(--border-site); border-bottom: 1px solid var(--border-site); text-decoration: none; background: #fff; transition: background 0.3s; }
+  .seg:hover { background: var(--brand-mist); }
+  .seg-ic { width: 40px; height: 40px; border-radius: 10px; background: var(--brand-tint); color: var(--brand); display: flex; align-items: center; justify-content: center; margin-bottom: 18px; transition: background 0.3s, color 0.3s; }
+  .seg:hover .seg-ic { background: var(--brand); color: #fff; }
+  .seg-arrow { position: absolute; top: 26px; right: 24px; color: var(--ink-2); opacity: 0.45; transition: transform 0.3s, opacity 0.3s, color 0.3s; }
+  .seg:hover .seg-arrow { opacity: 1; color: var(--brand); transform: translate(3px, -3px); }
+  .seg-title { font-size: 0.9375rem; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); margin: 0 0 6px; }
+  .seg-desc { font-size: 0.8125rem; line-height: 1.6; color: var(--ink-2); margin: 0; max-width: 320px; }
+  .hh { position: relative; overflow: hidden; background: #f6f8fd; min-height: 0; display: flex; flex-direction: column; padding: 100px var(--gutter) 0; }
+  .hh-bg { position: absolute; inset: 0; background: url('/hero.webp') center / cover no-repeat; animation: hhZoom 18s ease-out both; pointer-events: none; }
+  @keyframes hhZoom { from { transform: scale(1.08); } to { transform: scale(1.02); } }
+  .hh-overlay { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(246,248,253,0.96) 0%, rgba(246,248,253,0.88) 40%, rgba(246,248,253,0.35) 66%, rgba(246,248,253,0.05) 100%); }
+  .hh-main { position: relative; z-index: 2; flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 48px; padding-bottom: 40px; }
+  .hh-content { max-width: 640px; align-self: center; }
+  .hh-eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; margin-bottom: 20px; border: 1px solid var(--border-site); border-radius: 999px; background: rgba(255,255,255,0.8); font-size: 0.75rem; font-weight: 600; color: var(--ink); }
+  .hh-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--brand); }
+  .hh .home-hero-title { margin: 0 0 18px !important; line-height: 1.3 !important; }
+  .hh .home-hero-copy { margin: 0 0 28px !important; }
+  .hh-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hh-stats { display: grid; grid-template-columns: 1fr 1fr; background: #fff; border: 1px solid var(--border-site); border-radius: 16px; box-shadow: 0 18px 40px rgba(15,23,42,0.10); min-width: 380px; }
+  .hh-stat { display: flex; align-items: center; gap: 12px; padding: 18px 20px; }
+  .hh-stat:nth-child(odd) { border-right: 1px solid var(--border-site); }
+  .hh-stat:nth-child(-n+2) { border-bottom: 1px solid var(--border-site); }
+  .hh-stat-ic { width: 36px; height: 36px; border-radius: 10px; background: var(--brand-tint); color: var(--brand); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .hh-stat-val { font-size: 1.0625rem; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); line-height: 1.2; }
+  .hh-stat-lbl { font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); margin-top: 2px; }
+  .hh-strip { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter); background: rgba(255,255,255,0.9); border-top: 1px solid var(--border-site); }
+  .hh-svc { display: flex; align-items: center; gap: 12px; padding: 18px 22px; text-decoration: none; color: var(--ink); border-right: 1px solid var(--border-site); position: relative; transition: background 0.3s; }
+  .hh-svc:first-child { border-left: 1px solid var(--border-site); }
+  .hh-svc::after { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--brand); transform: scaleX(0); transform-origin: left; transition: transform 0.4s cubic-bezier(.22,1,.36,1); }
+  .hh-svc:hover { background: var(--brand-mist); }
+  .hh-svc:hover::after { transform: scaleX(1); }
+  .hh-svc-no { font-size: 0.75rem; font-weight: 600; color: var(--ink-2); flex-shrink: 0; }
+  .hh-svc-text { flex: 1; min-width: 0; }
+  .hh-svc-title { display: block; font-size: 0.875rem; font-weight: 600; line-height: 1.3; }
+  .hh-svc-sub { display: block; font-size: 0.75rem; color: var(--ink-2); line-height: 1.3; margin-top: 2px; }
+  .hh-svc-arrow { color: var(--ink-2); flex-shrink: 0; transition: transform 0.3s, color 0.3s; }
+  .hh-svc:hover .hh-svc-arrow { color: var(--brand); transform: translate(2px, -2px); }
+  @media (max-width: 1100px) {
+    .hh-main { grid-template-columns: 1fr; align-items: start; gap: 40px; }
+    .hh-stats { min-width: 0; max-width: 560px; }
+    .hh-strip { grid-template-columns: 1fr 1fr; }
+    .hh-svc:nth-child(2n+1) { border-left: 1px solid var(--border-site); }
+    .hh-svc:nth-child(-n+2) { border-bottom: 1px solid var(--border-site); }
+  }
+  @media (max-width: 768px) {
+    .hh { min-height: 0; padding-top: 92px; }
+    .hh-overlay { background: rgba(246,248,253,0.9); }
+    .hh-main { gap: 32px; padding-bottom: 40px; }
+    .hh-eyebrow { margin-bottom: 20px; }
+    .hh .home-hero-copy { margin-bottom: 28px !important; }
+  }
+  @media (max-width: 540px) {
+    .hh-stat { padding: 14px 12px; gap: 10px; }
+    .hh-stat-ic { width: 30px; height: 30px; }
+    .hh-stat-val { font-size: 0.9375rem; }
+    .hh-actions > * { flex: 1 1 100%; justify-content: center; }
+    .hh-svc { padding: 14px 12px; gap: 8px; }
+    .hh-svc-arrow { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .hh-bg { animation: none; } }
   .pc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
   .pc { background: #fff; border: 1px solid var(--border-site); border-radius: 20px; padding: 10px; transition: box-shadow 0.3s, border-color 0.3s; }
   .pc-media { height: 240px; border-radius: 14px; background: var(--brand-soft); display: flex; align-items: center; justify-content: center; padding: 26px; overflow: hidden; }
@@ -129,15 +224,34 @@ const GLOBAL_CSS = `
   .sp-ic { width: 24px; height: 24px; border-radius: 50%; background: var(--brand-tint); color: var(--brand); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
   /* advantage cards (dark section) */
-  .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .wc { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; padding: 30px 28px; transition: background 0.3s, border-color 0.3s; }
-  .wc:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.22); }
+  .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid rgba(255,255,255,0.14); }
+  .wc { padding: 32px 30px 30px; border-bottom: 1px solid rgba(255,255,255,0.14); border-right: 1px solid rgba(255,255,255,0.14); transition: background 0.3s; }
+  .why-grid > .wc:nth-child(3n) { border-right: none; }
+  .wc:hover { background: rgba(255,255,255,0.05); }
+  .wc .ic-tile { transition: transform 0.35s cubic-bezier(.22,1,.36,1); }
+  .wc:hover .ic-tile { transform: translateY(-3px); }
   .ic-tile { width: 48px; height: 48px; border-radius: 12px; background: var(--brand); color: #fff; display: flex; align-items: center; justify-content: center; margin-bottom: 22px; }
   .wc-title { font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; color: #fff; margin: 0 0 10px; }
   .wc-desc { font-size: 0.875rem; line-height: 1.7; color: var(--brand-pale); margin: 0; }
 
   /* cta */
-  .hp-cta { background: var(--brand); border-radius: 20px; padding: 40px 44px; display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
+  .hp-cta { background: var(--brand); border-radius: 20px; padding: 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .hp-cta-lead { color: var(--brand-pale); font-size: 0.9375rem; line-height: 1.7; max-width: 520px; margin: 0 0 24px; }
+  .hp-cta-contact { list-style: none; margin: 0; padding: 20px 0 0; border-top: 1px solid rgba(255,255,255,0.18); display: grid; gap: 12px; }
+  .hp-cta-contact li { display: flex; align-items: center; gap: 10px; color: #fff; font-size: 0.875rem; }
+  .hp-cta-contact a { color: #fff; text-decoration: none; }
+  .hp-cta-contact a:hover { text-decoration: underline; }
+  .hp-form { background: #fff; border-radius: 14px; padding: 26px; display: grid; gap: 14px; }
+  .hp-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .hp-field { display: grid; gap: 6px; }
+  .hp-field span { font-size: 0.75rem; font-weight: 600; color: var(--ink); }
+  .hp-field input, .hp-field select, .hp-field textarea { width: 100%; font: inherit; font-size: 0.875rem; color: var(--ink); background: var(--brand-mist); border: 1px solid var(--border-site); border-radius: 10px; padding: 11px 12px; outline: none; transition: border-color 0.2s, background 0.2s; }
+  .hp-field textarea { resize: vertical; min-height: 84px; }
+  .hp-field input:focus, .hp-field select:focus, .hp-field textarea:focus { border-color: var(--brand); background: #fff; }
+  .hp-field [aria-invalid="true"] { border-color: #d9534f; }
+  .hp-form-err { font-size: 0.8125rem; color: #c0392b; }
+  .hp-form-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 20px; border: none; border-radius: 10px; background: var(--brand); color: #fff; font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background 0.25s; }
+  .hp-form-btn:hover { background: var(--brand-hover); }
   .hp-cta-actions { display: flex; gap: 12px; flex-wrap: wrap; }
   .btn-ghost-light { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 15px 26px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.5); color: #fff; font-size: 0.875rem; font-weight: 600; text-decoration: none; transition: background 0.2s, border-color 0.2s; }
   .btn-ghost-light:hover { background: rgba(255,255,255,0.1); border-color: #fff; }
@@ -163,6 +277,13 @@ const GLOBAL_CSS = `
     .hp-cta { grid-template-columns: 1fr; padding: 40px 32px; }
     .feat-panel { padding: 36px 30px; }
     .feat-media { min-height: 280px; }
+    .px-panel { grid-template-columns: 1fr; }
+    .px-media { order: -1; min-height: 220px; padding: 24px; border-left: none; border-bottom: 1px solid var(--border-site); }
+    .px-media img { max-height: 180px; }
+    .px-info { padding: 26px 24px; }
+    .seg-grid { grid-template-columns: 1fr 1fr; }
+    .why-grid > .wc:nth-child(3n) { border-right: 1px solid rgba(255,255,255,0.14); }
+    .why-grid > .wc:nth-child(2n) { border-right: none; }
   }
 
   /* ---------- phone ---------- */
@@ -184,6 +305,15 @@ const GLOBAL_CSS = `
     .feat-panel { padding: 30px 22px; }
     .hp-cta { padding: 32px 22px; border-radius: 18px; }
     .hp-cta-actions > * { flex: 1 1 100%; }
+    .px-tabs { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; }
+    .px-tab { padding: 14px 16px; white-space: nowrap; }
+    .px-specs { grid-template-columns: 1fr; }
+    .px-actions > * { flex: 1 1 100%; justify-content: center; }
+    .seg-grid { grid-template-columns: 1fr; }
+    .seg { padding: 22px 20px; }
+    .why-grid > .wc { border-right: none !important; }
+    .hp-form { padding: 20px; }
+    .hp-form-row { grid-template-columns: 1fr; }
   }
 `;
 
@@ -255,58 +385,16 @@ function Hero() {
   ];
 
   return (
-    <section
-      className="home-hero"
-      style={{
-        minHeight: "50vh",
-        backgroundColor: "#000",
-        display: "flex",
-        alignItems: "center",
-        padding: "100px var(--gutter) 40px",
-        position: "relative",
-        overflow: "hidden",
-      }}
-    >
-      <div
-        className="home-hero-bg"
-        style={{
-          position: "absolute",
-          inset: 0,
-          backgroundImage: "url('/hero.webp')",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          backgroundRepeat: "no-repeat",
-          transform: "scale(1.02)",
-          filter: "contrast(1.1) saturate(1.08) brightness(1.03)",
-          willChange: "transform",
-          pointerEvents: "none",
-        }}
-        aria-hidden="true"
-      />
-      <div
-        className="home-hero-overlay"
-        style={{
-          position: "absolute",
-          inset: 0,
-          background:
-            "linear-gradient(90deg, rgba(246,248,253,0.92) 0%, rgba(246,248,253,0.72) 48%, rgba(246,248,253,0.12) 74%, rgba(246,248,253,0) 100%)",
-          pointerEvents: "none",
-        }}
-        aria-hidden="true"
-      />
+    <section className="home-hero hh">
+      <div className="hh-bg" aria-hidden="true" />
+      <div className="hh-overlay" aria-hidden="true" />
 
-      <div
-        className="hg"
-        style={{
-          display: "grid",
-          gridTemplateColumns: "1fr",
-          alignItems: "center",
-          width: "100%",
-          maxWidth: "none",
-          margin: "0 auto",
-        }}
-      >
-        <div style={{ zIndex: 2 }}>
+      <div className="hh-main">
+        <div className="hh-content">
+          <div className="hh-eyebrow" style={fade(0.1)}>
+            <span className="hh-dot" aria-hidden="true" />
+            Solar Engineering &amp; Services Company · Since 2016
+          </div>
           <h1
             className="home-hero-title"
             style={{
@@ -340,27 +428,7 @@ function Hero() {
             transmission line design with PMC; solar EPC; and IoT
             &amp; SCADA monitoring, all from a single expert team.
           </p>
-          <div className="home-hero-svc" style={fade(0.45)}>
-            {HERO_SERVICES.map((h, i) => (
-              <Link key={h.href} href={h.href} className="home-hero-svc-item">
-                <span className="home-hero-svc-no">0{i + 1}</span>
-                <span>
-                  <span className="home-hero-svc-title">{h.title}</span>
-                  <span className="home-hero-svc-sub">{h.sub}</span>
-                </span>
-              </Link>
-            ))}
-          </div>
-          <div
-            className="home-hero-actions"
-            style={{
-              ...fade(0.52),
-              display: "flex",
-              gap: 12,
-              flexWrap: "wrap",
-              marginBottom: 36,
-            }}
-          >
+          <div className="hh-actions" style={fade(0.52)}>
             <Link href="/services" className="btn-choco">
               {SERVICES_ICON} Our Services
             </Link>
@@ -368,72 +436,33 @@ function Hero() {
               Get a Free Quote <LuArrowRight size={16} style={{ verticalAlign: "-3px" }} aria-hidden />
             </button>
           </div>
-          <div
-            className="home-stats-card"
-            style={{
-              ...fade(0.66),
-              background: "#fff",
-              border: "1px solid var(--border-site)",
-              borderRadius: 18,
-              padding: "22px 0",
-              boxShadow: "0 18px 40px rgba(15,23,42,0.10)",
-            }}
-          >
-            <div
-              className="sb-inner"
-              style={{ display: "flex", justifyContent: "space-around" }}
-            >
-              {stats.map((s, i, arr) => (
-                <div
-                  key={i}
-                  className="sb-item"
-                  style={{
-                    flex: 1,
-                    textAlign: "center",
-                    borderRight:
-                      i < arr.length - 1 ? "1px solid var(--border-site)" : "none",
-                    padding: "4px 10px",
-                  }}
-                >
-                  <div
-                    style={{
-                      display: "flex",
-                      justifyContent: "center",
-                      marginBottom: 6,
-                      color: "var(--brand)",
-                    }}
-                  >
-                    <s.Icon size={18} />
-                  </div>
-                  <div
-                    className="hp-band-val"
-                    style={{
-                      fontSize: "1.25rem",
-                      fontWeight: 800,
-                      color: "var(--ink)",
-                      lineHeight: 1.2,
-                    }}
-                  >
-                    {s.val}
-                  </div>
-                  <div
-                    style={{
-                      fontSize: "0.6875rem",
-                      color: "var(--ink-2)",
-                      letterSpacing: "0.1em",
-                      textTransform: "uppercase",
-                      marginTop: 4,
-                      fontWeight: 500,
-                    }}
-                  >
-                    {s.label}
-                  </div>
-                </div>
-              ))}
+        </div>
+
+        <div className="hh-stats" style={fade(0.66)}>
+          {stats.map((st) => (
+            <div key={st.label} className="hh-stat">
+              <span className="hh-stat-ic"><st.Icon size={18} aria-hidden /></span>
+              <div>
+                <div className="hh-stat-val">{st.val}</div>
+                <div className="hh-stat-lbl">{st.label}</div>
+              </div>
             </div>
-          </div>
+          ))}
         </div>
       </div>
+
+      <nav className="hh-strip" aria-label="Our services" style={fade(0.8)}>
+        {HERO_SERVICES.map((h, i) => (
+          <Link key={h.href} href={h.href} className="hh-svc">
+            <span className="hh-svc-no">0{i + 1}</span>
+            <span className="hh-svc-text">
+              <span className="hh-svc-title">{h.title}</span>
+              <span className="hh-svc-sub">{h.sub}</span>
+            </span>
+            <LuArrowUpRight className="hh-svc-arrow" size={16} aria-hidden />
+          </Link>
+        ))}
+      </nav>
     </section>
   );
 }
@@ -531,10 +560,31 @@ function CuttingEdgeIntro() {
 }
 
 const PRODUCT_CARDS = [
-  { title: "SNet Portable String Monitoring", img: "/1.png" },
-  { title: "SNet Lora", img: "/2.png" },
-  { title: "SNet IoT Gateway", img: "/3.png" },
-] as const;
+  {
+    title: "SNet Portable String Monitoring",
+    tab: "String Monitoring",
+    img: "/1.png",
+    href: "/products/snet-portable-string-monitoring-device",
+    desc: "A PV string monitoring device that detects abnormal conditions in a solar plant. It monitors every string in a combiner box without interrupting generation.",
+    specs: ["12 to 24-channel DC current measurement", "Voltage measurement up to 1500 V DC", "Reverse current detection up to -5 A", "4G communication and Modbus RTU"],
+  },
+  {
+    title: "SNet LoRa",
+    tab: "LoRa Module",
+    img: "/2.png",
+    href: "/products/snet-lora",
+    desc: "Wireless data acquisition over LoRa, supporting wireless sensors and wireless RS485 serial data conversion across large plant sites.",
+    specs: ["Communication distance up to 12 km in open areas", "Up to 250 device collecting points", "Modbus TCP and Modbus RTU compatible", "Encrypted, bidirectional data transfer"],
+  },
+  {
+    title: "SNet IoT Gateway",
+    tab: "IoT Gateway",
+    img: "/3.png",
+    href: "/products/snet-iot-gateway",
+    desc: "Collects data from inverters, meters and sensors and sends it to your monitoring platform, with digital inputs and outputs for remote control.",
+    specs: ["RS232 and RS485 ports for data acquisition", "HTTP, TCP/IP, FTP and MQTT support", "Programmable automation logic", "Operating temperature -40 to +85 °C"],
+  },
+];
 
 /** Counts a stat like "500 MW+" up from 0 the first time it scrolls into view. */
 function CountUp({ value, duration = 1600 }: { value: string; duration?: number }) {
@@ -593,6 +643,7 @@ const BAND_STATS = [
 
 function ProductsShowcase() {
   const { openWAModal } = useModal();
+  const [prod, setProd] = useState(0);
 
   return (
     <section id="products" style={{ background: "#fff" }}>
@@ -619,29 +670,63 @@ function ProductsShowcase() {
           </p>
         </div>
 
-        <div className="sg pc-grid">
-          {PRODUCT_CARDS.map((p, i) => (
-            <div key={p.title} className="rv pc" style={{ transitionDelay: `${i * 0.08}s` }}>
-              <div className="pc-media">
-                <img
-                  src={p.img}
-                  alt={p.title}
-                  onError={(e) => {
-                    (e.currentTarget as HTMLImageElement).style.display = "none";
-                  }}
-                />
-              </div>
-              <div className="pc-body">
-                <div>
-                  <div className="pc-tag">SNet Series</div>
-                  <h3 className="pc-title">{p.title}</h3>
+        <div className="rv px">
+          <div className="px-tabs" role="tablist" aria-label="SNet products">
+            {PRODUCT_CARDS.map((p, i) => (
+              <button
+                key={p.title}
+                type="button"
+                role="tab"
+                id={`px-tab-${i}`}
+                aria-selected={i === prod}
+                aria-controls={`px-panel-${i}`}
+                className={`px-tab${i === prod ? " is-active" : ""}`}
+                onClick={() => setProd(i)}
+              >
+                <span className="px-tab-no">0{i + 1}</span>
+                {p.tab}
+              </button>
+            ))}
+          </div>
+          <div className="px-panels">
+            {PRODUCT_CARDS.map((p, i) => (
+              <div
+                key={p.title}
+                id={`px-panel-${i}`}
+                role="tabpanel"
+                aria-labelledby={`px-tab-${i}`}
+                className={`px-panel${i === prod ? " is-active" : ""}`}
+              >
+                <div className="px-info">
+                  <div className="px-tag">SNet Series</div>
+                  <h3 className="px-title">{p.title}</h3>
+                  <p className="px-desc">{p.desc}</p>
+                  <ul className="px-specs">
+                    {p.specs.map((sp) => (
+                      <li key={sp}><LuCheck size={15} aria-hidden /> {sp}</li>
+                    ))}
+                  </ul>
+                  <div className="px-actions">
+                    <Link href={p.href} className="btn-choco" tabIndex={i === prod ? 0 : -1} style={{ fontWeight: 600 }}>
+                      View Details <LuArrowRight size={16} aria-hidden />
+                    </Link>
+                    <button type="button" onClick={openWAModal} className="px-enquire" tabIndex={i === prod ? 0 : -1}>
+                      Send Enquiry
+                    </button>
+                  </div>
                 </div>
-                <button type="button" onClick={openWAModal} className="circle-btn" aria-label={`Enquire about ${p.title}`}>
-                  <LuArrowUpRight size={18} aria-hidden />
-                </button>
+                <div className="px-media">
+                  <img
+                    src={p.img}
+                    alt={p.title}
+                    onError={(e) => {
+                      (e.currentTarget as HTMLImageElement).style.display = "none";
+                    }}
+                  />
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
 
         <div className="wg feat">
@@ -815,6 +900,42 @@ function Services() {
   );
 }
 
+const SEGMENTS: Array<{ Icon: IconType; title: string; desc: string; href: string }> = [
+  { Icon: LuHouse, title: "Residential Rooftops", desc: "Rooftop systems designed, installed and serviced for homes and housing societies.", href: "/services/epc" },
+  { Icon: LuFactory, title: "Commercial & Industrial", desc: "Captive rooftop and ground-mount plants for factories, offices and warehouses.", href: "/services/epc" },
+  { Icon: LuSunMedium, title: "Utility-Scale Solar Parks", desc: "Design, PMC and EPC support for ground-mount plants of 500 MW and above.", href: "/services/design-pmc" },
+  { Icon: LuUtilityPole, title: "Substations & Transmission", desc: "Engineering for 220 kV and 400 kV substations and 66 kV to 765 kV lines.", href: "/services/design-pmc" },
+  { Icon: LuGauge, title: "Plant Owners & IPPs", desc: "Inverter repair, AMC and string-level monitoring that protect generation.", href: "/services/solar-inverter" },
+  { Icon: LuLandmark, title: "Lenders & Investors", desc: "Lender's Independent Engineering, due diligence and progress monitoring.", href: "/services/design-pmc" },
+];
+
+function Segments() {
+  return (
+    <section className="hp-sec" style={{ background: "#fff" }}>
+      <div className="rv sec-head">
+        <div>
+          <span className="slabel">Who We Work With</span>
+          <h2 className="h-sec">Built for Every Kind of Project</h2>
+        </div>
+        <p className="sec-lead">
+          From a single rooftop to a grid-connected solar park, the same team
+          brings the right engineering and service support to each project.
+        </p>
+      </div>
+      <div className="rv seg-grid">
+        {SEGMENTS.map((g) => (
+          <Link key={g.title} href={g.href} className="seg">
+            <span className="seg-ic"><g.Icon size={20} aria-hidden /></span>
+            <span className="seg-arrow" aria-hidden><LuArrowUpRight size={16} /></span>
+            <h3 className="seg-title">{g.title}</h3>
+            <p className="seg-desc">{g.desc}</p>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function About() {
   const sp = ["Solar Inverter Repair & AMC", "Plant Maintenance", "Solar & Substation Design & PMC", "Solar EPC", "IoT & SCADA Monitoring", "Pan India Coverage"];
   return (
@@ -929,24 +1050,71 @@ function Projects() {
 
 
 
+const CTA_SERVICES = ["Solar Inverter Repair", "Design & PMC", "Solar EPC", "IoT & SCADA Monitoring", "Other"];
+
 function CTA() {
-  const { openWAModal } = useModal();
+  const waNumber = useWhatsappNumber();
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [service, setService] = useState(CTA_SERVICES[0]);
+  const [msg, setMsg] = useState("");
+  const [tried, setTried] = useState(false);
+  const phoneOk = phone.replace(/\D/g, "").length >= 10;
+  const ok = name.trim().length > 1 && phoneOk;
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setTried(true);
+    if (!ok) return;
+    const text =
+      `Hello Sunce Renewables,\n\nName: ${name.trim()}\nPhone: ${phone.trim()}\nService: ${service}` +
+      (msg.trim() ? `\nRequirement: ${msg.trim()}` : "") +
+      "\n\nPlease contact me with a quote.";
+    window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`, "_blank");
+  };
+
   return (
     <section className="hp-sec" style={{ background: "#fff" }}>
       <div className="rv hp-cta">
-        <div>
+        <div className="hp-cta-copy">
           <span className="slabel slabel-light">Free Consultation</span>
           <h2 className="h-sec" style={{ color: "#fff", marginBottom: 12 }}>Ready to get started?</h2>
-          <p style={{ color: "var(--brand-pale)", fontSize: "0.9375rem", lineHeight: 1.7, maxWidth: 560 }}>
-            Contact our expert team today for a free consultation and quote for inverter service, design &amp; PMC, EPC, or SCADA monitoring.
+          <p className="hp-cta-lead">
+            Tell us about your plant or project. Our team will get back to you with a free
+            consultation and quote for inverter service, Design &amp; PMC, EPC or SCADA monitoring.
           </p>
+          <ul className="hp-cta-contact">
+            <li><LuPhone size={16} aria-hidden /> <a href="tel:+919540263987">+91 95402 63987</a></li>
+            <li><LuMail size={16} aria-hidden /> <a href="mailto:info@suncerenewable.com">info@suncerenewable.com</a></li>
+            <li><LuMapPin size={16} aria-hidden /> B-203, Sector 63A, Noida, Uttar Pradesh 201307</li>
+          </ul>
         </div>
-        <div className="hp-cta-actions">
-          <button onClick={openWAModal} className="btn-light" style={{ padding: "15px 30px", fontWeight: 600 }}>
-            Contact Us Now <LuArrowRight size={16} aria-hidden />
+        <form className="hp-form" onSubmit={submit} noValidate>
+          <div className="hp-form-row">
+            <label className="hp-field">
+              <span>Name</span>
+              <input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" aria-invalid={tried && name.trim().length < 2} />
+            </label>
+            <label className="hp-field">
+              <span>Phone</span>
+              <input value={phone} onChange={(e) => setPhone(e.target.value)} inputMode="tel" autoComplete="tel" aria-invalid={tried && !phoneOk} />
+            </label>
+          </div>
+          <label className="hp-field">
+            <span>Service</span>
+            <select value={service} onChange={(e) => setService(e.target.value)}>
+              {CTA_SERVICES.map((sv) => <option key={sv}>{sv}</option>)}
+            </select>
+          </label>
+          <label className="hp-field">
+            <span>Requirement (optional)</span>
+            <textarea rows={3} value={msg} onChange={(e) => setMsg(e.target.value)} />
+          </label>
+          {tried && !ok ? <div className="hp-form-err">Please enter your name and a valid phone number.</div> : null}
+          <button type="submit" className="hp-form-btn">
+            Get a Free Quote <LuSend size={16} aria-hidden />
           </button>
-          <Link href="/services" className="btn-ghost-light">Explore Services</Link>
-        </div>
+        </form>
       </div>
     </section>
   );
@@ -962,6 +1130,7 @@ export default function HomePage() {
       <Ticker />
       <CuttingEdgeIntro />
       <Services />
+      <Segments />
       <ProductsShowcase />
       <About />
       <WhyUs />

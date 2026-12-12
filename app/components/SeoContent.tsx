@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { IconType } from "react-icons";
-import { LuArrowRight, LuChartBar, LuChartColumn, LuHardHat, LuWrench } from "react-icons/lu";
+import { LuArrowRight, LuCheck, LuChartBar, LuChartColumn, LuHardHat, LuWrench } from "react-icons/lu";
 
 /** How long each service stays on screen before moving to the next one. */
 const SLIDE_MS = 6000;
@@ -16,6 +16,7 @@ type ServiceTab = {
   Icon: IconType;
   href: string;
   body: ReactNode;
+  points: string[];
   links: Array<{ label: string; href: string }>;
 };
 
@@ -50,6 +51,11 @@ const TABS: ServiceTab[] = [
         reporting.
       </>
     ),
+    points: [
+      "On-grid, off-grid, hybrid, string and central inverters",
+      "Workshop repair in Noida plus on-site service across India",
+      "Repair reports with root cause and test results",
+    ],
     links: [
       { label: "Solar inverter repair services", href: "/services/solar-inverter" },
       { label: "Solar inverter repair in Noida", href: "/solar-inverter-repair/noida" },
@@ -75,6 +81,11 @@ const TABS: ServiceTab[] = [
         projects.
       </>
     ),
+    points: [
+      "DPR, layouts, SLDs and detailed engineering drawings",
+      "Vendor drawing review, site inspection and quality audits",
+      "Schedule, cost and progress tracking through to commissioning",
+    ],
     links: [{ label: "Design & PMC", href: "/services/design-pmc" }],
   },
   {
@@ -93,6 +104,11 @@ const TABS: ServiceTab[] = [
         standards.
       </>
     ),
+    points: [
+      "Single point of responsibility from design to handover",
+      "Quality-checked procurement of modules, inverters and BOS",
+      "Testing, commissioning and grid synchronisation support",
+    ],
     links: [{ label: "Solar EPC", href: "/services/epc" }],
   },
   {
@@ -110,6 +126,11 @@ const TABS: ServiceTab[] = [
         performance from anywhere and act before generation drops.
       </>
     ),
+    points: [
+      "String-level current and voltage monitoring with SNet devices",
+      "Live dashboards with alerts for faults and underperformance",
+      "Data logging and reports for plant owners and maintenance teams",
+    ],
     links: [
       { label: "IoT & SCADA monitoring", href: "/services/iot-scada" },
       { label: "SNet monitoring products", href: "/products" },
@@ -232,6 +253,11 @@ export default function SeoContent() {
                     <h3>{t.title}</h3>
                   </div>
                   <p>{t.body}</p>
+                  <ul className="seo-panel-points">
+                    {t.points.map((pt) => (
+                      <li key={pt}><LuCheck size={15} aria-hidden /> {pt}</li>
+                    ))}
+                  </ul>
                   <Link href={t.href} className="seo-panel-cta" tabIndex={isActive ? 0 : -1}>
                     Explore {t.title} <LuArrowRight size={16} aria-hidden />
                   </Link>
