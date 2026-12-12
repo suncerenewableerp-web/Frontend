@@ -42,8 +42,8 @@ const GLOBAL_CSS = `
   .serif-it { font-family: var(--font-display); font-style: italic; font-weight: 700; font-size: 1.12em; letter-spacing: 0; }
   .h-sec.h-sec { font-size: clamp(1.25rem, 1.8vw, 1.5rem); font-weight: 700; letter-spacing: -0.02em; color: var(--ink); line-height: 1.25; margin: 0; }
   .h-sec.h-sm { font-size: clamp(1.25rem, 1.7vw, 1.375rem); margin-bottom: 18px; }
-  .slabel { display: inline-flex; align-items: center; gap: 8px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); margin-bottom: 8px; }
-  .slabel::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--brand); }
+  .slabel { display: inline-flex; align-items: center; gap: 7px; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); margin-bottom: 8px; }
+  .slabel::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--brand); }
   .slabel-light { color: #fff; }
   .slabel-light::before { background: #8FA4F0; }
   .sec-lead { font-size: 0.875rem; line-height: 1.75; color: var(--ink-2); margin: 0; }
@@ -111,8 +111,7 @@ const GLOBAL_CSS = `
   .seg-title { font-size: 0.9375rem; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); margin: 0 0 6px; }
   .seg-desc { font-size: 0.8125rem; line-height: 1.6; color: var(--ink-2); margin: 0; max-width: 320px; }
   .hh { position: relative; overflow: hidden; background: #f6f8fd; min-height: 0; display: flex; flex-direction: column; padding: 100px var(--gutter) 0; }
-  .hh-bg { position: absolute; inset: 0; background: url('/hero.webp') center / cover no-repeat; animation: hhZoom 18s ease-out both; pointer-events: none; }
-  @keyframes hhZoom { from { transform: scale(1.08); } to { transform: scale(1.02); } }
+  .hh-bg { position: absolute; inset: 0; background: url('/hero.webp') center / cover no-repeat; pointer-events: none; }
   .hh-overlay { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(246,248,253,0.96) 0%, rgba(246,248,253,0.88) 40%, rgba(246,248,253,0.35) 66%, rgba(246,248,253,0.05) 100%); }
   .hh-main { position: relative; z-index: 2; flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 48px; padding-bottom: 40px; }
   .hh-content { max-width: 640px; align-self: center; }
@@ -121,13 +120,13 @@ const GLOBAL_CSS = `
   .hh .home-hero-title { margin: 0 0 18px !important; line-height: 1.3 !important; }
   .hh .home-hero-copy { margin: 0 0 28px !important; }
   .hh-actions { display: flex; gap: 14px; flex-wrap: wrap; }
-  .hh-stats { display: grid; grid-template-columns: 1fr 1fr; background: #fff; border: 1px solid var(--border-site); border-radius: 16px; box-shadow: 0 18px 40px rgba(15,23,42,0.10); min-width: 380px; }
-  .hh-stat { display: flex; align-items: center; gap: 12px; padding: 18px 20px; }
+  .hh-stats { display: grid; grid-template-columns: 1fr 1fr; background: #fff; border: 1px solid var(--border-site); border-radius: 16px; box-shadow: none; min-width: 340px; }
+  .hh-stat { display: flex; align-items: center; gap: 10px; padding: 14px 18px; }
   .hh-stat:nth-child(odd) { border-right: 1px solid var(--border-site); }
   .hh-stat:nth-child(-n+2) { border-bottom: 1px solid var(--border-site); }
-  .hh-stat-ic { width: 36px; height: 36px; border-radius: 10px; background: var(--brand-tint); color: var(--brand); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .hh-stat-val { font-size: 1.0625rem; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); line-height: 1.2; }
-  .hh-stat-lbl { font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); margin-top: 2px; }
+  .hh-stat-ic { width: 30px; height: 30px; border-radius: 10px; background: var(--brand-tint); color: var(--brand); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .hh-stat-val { font-size: 0.9375rem; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); line-height: 1.2; }
+  .hh-stat-lbl { font-size: 0.625rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); margin-top: 2px; }
   .hh-strip { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter); background: rgba(255,255,255,0.9); border-top: 1px solid var(--border-site); }
   .hh-svc { display: flex; align-items: center; gap: 12px; padding: 18px 22px; text-decoration: none; color: var(--ink); border-right: 1px solid var(--border-site); position: relative; transition: background 0.3s; }
   .hh-svc:first-child { border-left: 1px solid var(--border-site); }
@@ -156,13 +155,12 @@ const GLOBAL_CSS = `
   }
   @media (max-width: 540px) {
     .hh-stat { padding: 14px 12px; gap: 10px; }
-    .hh-stat-ic { width: 30px; height: 30px; }
-    .hh-stat-val { font-size: 0.9375rem; }
+    .hh-stat-ic { width: 28px; height: 28px; }
+    .hh-stat-val { font-size: 0.875rem; }
     .hh-actions > * { flex: 1 1 100%; justify-content: center; }
     .hh-svc { padding: 14px 12px; gap: 8px; }
     .hh-svc-arrow { display: none; }
   }
-  @media (prefers-reduced-motion: reduce) { .hh-bg { animation: none; } }
   .pc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
   .pc { background: #fff; border: 1px solid var(--border-site); border-radius: 20px; padding: 10px; transition: box-shadow 0.3s, border-color 0.3s; }
   .pc-media { height: 240px; border-radius: 14px; background: var(--brand-soft); display: flex; align-items: center; justify-content: center; padding: 26px; overflow: hidden; }
@@ -416,7 +414,7 @@ function Hero() {
             className="home-hero-copy"
             style={{
               ...fade(0.38),
-              fontSize: "0.9375rem",
+              fontSize: "13px",
               color: "var(--ink-2)",
               lineHeight: 1.82,
               maxWidth: 680,
@@ -424,7 +422,7 @@ function Hero() {
             }}
           >
             Sunce Renewables designs, builds, maintains and monitors solar plants
-            across India — solar inverter repair and AMC; solar, substation and
+            across India solar inverter repair and AMC solar, substation and
             transmission line design with PMC; solar EPC; and IoT
             &amp; SCADA monitoring, all from a single expert team.
           </p>
@@ -441,7 +439,7 @@ function Hero() {
         <div className="hh-stats" style={fade(0.66)}>
           {stats.map((st) => (
             <div key={st.label} className="hh-stat">
-              <span className="hh-stat-ic"><st.Icon size={18} aria-hidden /></span>
+              <span className="hh-stat-ic"><st.Icon size={16} aria-hidden /></span>
               <div>
                 <div className="hh-stat-val">{st.val}</div>
                 <div className="hh-stat-lbl">{st.label}</div>
@@ -481,7 +479,7 @@ function CuttingEdgeIntro() {
         <div>
           <span className="slabel">End-to-End Solar Services</span>
           <h2 className="h-sec">
-            One Partner Across the <span className="serif-it">Solar Project Lifecycle</span>
+            One Partner Across the <span className="serif-it" style={{ color: "var(--brand)" }}>Solar Project Lifecycle</span>
           </h2>
         </div>
         <p className="sec-lead">

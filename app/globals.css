@@ -964,7 +964,7 @@ tr:hover td { background: var(--surface2); }
   cursor: pointer;
   transition: background 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s;
 }
-.btn-choco { background: var(--brand); color: #fff; border: 1.5px solid var(--brand); box-shadow: 0 8px 20px rgba(35,62,153,0.18); }
+.btn-choco { background: var(--brand); color: #fff; border: 1.5px solid var(--brand); box-shadow: none; }
 .btn-choco:hover { background: var(--brand-hover); border-color: var(--brand-hover); transform: translateY(-1px); }
 .btn-dark { background: #fff; color: var(--ink); border: 1.5px solid var(--brand); }
 .btn-dark:hover { background: var(--brand); color: #fff; transform: translateY(-1px); }
